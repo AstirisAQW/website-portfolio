@@ -5,7 +5,6 @@ import { MQ_DESKTOP, MQ_FINE_POINTER, MQ_NO_REDUCED_MOTION } from './constants'
 export interface UseMotionOptions {
   desktopOnly?: boolean
   finePointer?: boolean
-  dependencies?: unknown[]
 }
 
 export function useMotion(
@@ -29,6 +28,6 @@ export function useMotion(
 
       return () => mm.revert()
     },
-    { scope, dependencies: options?.dependencies },
+    { scope },
   )
 }

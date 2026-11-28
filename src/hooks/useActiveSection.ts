@@ -1,25 +1,14 @@
 import { useEffect, useState } from 'react'
-import type { SectionId } from '../content/sections'
+import type { SectionId } from '../types/section'
 
 const OBSERVER_ROOT_MARGIN = '-40% 0px -55% 0px'
 const PAGE_END_THRESHOLD_PX = 2
 
-export function isAtPageEnd(scrollY: number, innerHeight: number, documentHeight: number): boolean {
-  return scrollY + innerHeight >= documentHeight - PAGE_END_THRESHOLD_PX
-}
-
-export function resolveActiveSection(
-  ids: readonly SectionId[],
-  currentId: SectionId,
-  scrollY: number,
-  innerHeight: number,
-  documentHeight: number,
-): SectionId {
-  const lastId = ids[ids.length - 1]
-  if (lastId && isAtPageEnd(scrollY, innerHeight, documentHeight)) {
-    return lastId
-  }
-  return currentId
+function isAtPageEnd(): boolean {
+  return (
+    window.scrollY + window.innerHeight >=
+    document.documentElement.scrollHeight - PAGE_END_THRESHOLD_PX
+  )
 }
 
 /** Returns the id of the section crossing a thin band near the middle of the viewport. */
@@ -27,18 +16,20 @@ export function useActiveSection(ids: readonly SectionId[]): SectionId {
   const [active, setActive] = useState<SectionId>(ids[0] ?? 'about')
 
   useEffect(() => {
+    const lastId = ids[ids.length - 1] ?? 'resume'
     let latestIntersecting: SectionId = ids[0] ?? 'about'
+    let framePending = false
 
     const updateActive = () => {
-      setActive(
-        resolveActiveSection(
-          ids,
-          latestIntersecting,
-          window.scrollY,
-          window.innerHeight,
-          document.documentElement.scrollHeight,
-        ),
-      )
+      framePending = false
+      const next = latestIntersecting === lastId || isAtPageEnd() ? lastId : latestIntersecting
+      setActive((prev) => (prev === next ? prev : next))
+    }
+
+    const handleScroll = () => {
+      if (framePending) return
+      framePending = true
+      window.requestAnimationFrame(updateActive)
     }
 
     const observer = new IntersectionObserver(
@@ -58,10 +49,10 @@ export function useActiveSection(ids: readonly SectionId[]): SectionId {
       if (element) observer.observe(element)
     }
 
-    window.addEventListener('scroll', updateActive, { passive: true })
+    window.addEventListener('scroll', handleScroll, { passive: true })
 
     return () => {
-      window.removeEventListener('scroll', updateActive)
+      window.removeEventListener('scroll', handleScroll)
       observer.disconnect()
     }
   }, [ids])

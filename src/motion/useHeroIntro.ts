@@ -1,5 +1,4 @@
 import type { RefObject } from 'react'
-import { gsap } from '../../motion/gsap'
 import {
   DURATION_BASE,
   DURATION_MEDIUM,
@@ -7,9 +6,10 @@ import {
   DURATION_SLOW,
   DURATION_WIPE,
   EASE_EXPO,
-} from '../../motion/constants'
-import { useMotion } from '../../motion/useMotion'
+} from './constants'
+import { gsap } from './gsap'
 import { HERO_PARTS } from './heroParts'
+import { useMotion } from './useMotion'
 
 export function useHeroIntro(scope: RefObject<HTMLElement | null>): void {
   useMotion(scope, () => {
@@ -36,12 +36,6 @@ export function useHeroIntro(scope: RefObject<HTMLElement | null>): void {
         `.${HERO_PARTS.action}`,
         { y: 16, opacity: 0, duration: DURATION_BASE, stagger: 0.07 },
         '-=0.45',
-      )
-      .fromTo(
-        `.${HERO_PARTS.bracket}`,
-        { scale: 0.9, opacity: 0 },
-        { scale: 1, opacity: 1, duration: DURATION_BASE, stagger: 0.04 },
-        '-=0.5',
       )
       .from(`.${HERO_PARTS.pill}`, { y: 14, opacity: 0, duration: DURATION_BASE }, '-=0.4')
   })

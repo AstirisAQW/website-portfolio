@@ -1,7 +1,7 @@
 import type { RefObject } from 'react'
-import { gsap } from '../../motion/gsap'
-import { DURATION_FAST, EASE_OUT } from '../../motion/constants'
-import { useMotion } from '../../motion/useMotion'
+import { DURATION_FAST, EASE_OUT } from './constants'
+import { gsap } from './gsap'
+import { useMotion } from './useMotion'
 
 const CUTOUT_DRIFT_PX = 6
 const ARCH_DRIFT_PX = -3

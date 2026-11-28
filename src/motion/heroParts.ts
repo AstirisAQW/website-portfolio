@@ -5,6 +5,5 @@ export const HERO_PARTS = {
   role: 'hero-role',
   lead: 'hero-lead',
   action: 'hero-action',
-  bracket: 'hero-bracket',
   pill: 'hero-pill',
 } as const
