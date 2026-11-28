@@ -7,7 +7,6 @@ export interface SiteConfig {
     shortBio: string
     availability: string
     location: string
-    timeZone: string
     badge: string
   }
   links: {
@@ -20,7 +19,6 @@ export interface SiteConfig {
   resume: {
     url: string
     fileName: string
-    summary: string
   }
   images: {
     portrait: ImageRef
