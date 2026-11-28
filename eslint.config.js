@@ -32,4 +32,38 @@ export default defineConfig([
       ],
     },
   },
+  {
+    files: ['src/types/**/*.{ts,tsx}'],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        {
+          patterns: ['../content/*', '../utils/*', '../hooks/*', '../motion/*', '../components/*'],
+        },
+      ],
+    },
+  },
+  {
+    files: ['src/content/**/*.{ts,tsx}'],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        {
+          patterns: ['../hooks/*', '../motion/*', '../components/*'],
+        },
+      ],
+    },
+  },
+  {
+    files: ['src/components/**/*.{ts,tsx}'],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        {
+          paths: ['gsap', 'lenis', '@gsap/react'],
+          patterns: ['gsap/*', '../motion/gsap', '../../motion/gsap'],
+        },
+      ],
+    },
+  },
 ])
