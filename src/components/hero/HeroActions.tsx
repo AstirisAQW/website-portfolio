@@ -1,10 +1,8 @@
-import { useRef } from 'react'
 import { SITE } from '../../content/site'
-import { useMagnetic } from '../../hooks/useMagnetic'
+import { HERO_PARTS } from '../../motion/heroParts'
 import { scrollToSection } from '../../motion/smoothScroll'
 import { ArrowDownIcon, EyeIcon, MailIcon } from '../ui/Icons'
 import { LinkButton } from '../ui/LinkButton'
-import { HERO_PARTS } from './heroParts'
 
 const SOCIAL_ICONS = [
   { label: 'GitHub', href: SITE.links.github, src: SITE.links.githubIconUrl },
@@ -39,18 +37,9 @@ function SocialActionLinks() {
 }
 
 export function HeroActions() {
-  const primaryBtnRef = useRef<HTMLAnchorElement>(null)
-  useMagnetic(primaryBtnRef, 0.25)
-
   return (
     <div className="flex flex-wrap items-center justify-center desk:justify-start gap-3 mt-7">
-      <LinkButton
-        ref={primaryBtnRef}
-        variant="primary"
-        href={SITE.resume.url}
-        external
-        className={HERO_PARTS.action}
-      >
+      <LinkButton variant="primary" href={SITE.resume.url} external className={HERO_PARTS.action}>
         <EyeIcon />
         <span>View resume</span>
       </LinkButton>

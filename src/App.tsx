@@ -1,6 +1,6 @@
 import { useRef } from 'react'
 import { useSmoothScroll } from './motion/smoothScroll'
-import { useScrollReveals } from './motion/useScrollReveals'
+import { useScrollReveals } from './motion/useSectionMotion'
 import { BackgroundTexture } from './components/BackgroundTexture'
 import { Hero } from './components/Hero'
 import { Sidebar } from './components/Sidebar'

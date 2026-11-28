@@ -1,35 +1,15 @@
 import { useRef } from 'react'
-import { gsap } from '../motion/gsap'
-import { DURATION_BASE, EASE_OUT } from '../motion/constants'
-import { useMotion } from '../motion/useMotion'
-import { CredentialRow } from './CredentialRow'
-import { TechIcon } from './TechIcon'
 import { CERTIFICATIONS, EDUCATION } from '../content/profile'
 import { getSectionLabel } from '../content/sections'
 import { SKILL_GROUPS, SKILLS } from '../content/skills'
+import { useAboutListReveal } from '../motion/useSectionMotion'
+import { CredentialRow } from './CredentialRow'
+import { TechIcon } from './TechIcon'
 
 export function AboutSection() {
   const sectionRef = useRef<HTMLElement>(null)
 
-  useMotion(sectionRef, () => {
-    const groups = gsap.utils.toArray<HTMLElement>('.logo-list-group')
-    groups.forEach((group) => {
-      const items = group.querySelectorAll<HTMLElement>('.logo-list-item')
-      if (!items.length) return
-
-      gsap.from(items, {
-        y: 18,
-        opacity: 0,
-        duration: DURATION_BASE,
-        stagger: 0.04,
-        ease: EASE_OUT,
-        scrollTrigger: {
-          trigger: group,
-          start: 'top 85%',
-        },
-      })
-    })
-  })
+  useAboutListReveal(sectionRef)
 
   return (
     <section ref={sectionRef} id="about" className="pt-8 pb-0 scroll-mt-4">
@@ -37,34 +17,26 @@ export function AboutSection() {
 
       {/* Education */}
       <h3 className="reveal text-[1.25rem] mt-9 mb-3">Education</h3>
-      <ul className="logo-list-group">
+      <ul className="logo-list-group border-b border-line pb-6">
         {EDUCATION.map((edu) => (
-          <CredentialRow
-            key={edu.id}
-            name={edu.name}
-            logo={edu.logo}
-            institution={edu.institution}
-            organization={edu.school}
-            year={edu.year}
-            honors={edu.honors}
-          />
+          <CredentialRow key={edu.id} item={edu} />
         ))}
       </ul>
 
-      {/* Three Skill Groups */}
+      {/* Three Skill Groups in a Tabular Grid */}
       {SKILL_GROUPS.map((group) => {
         const items = SKILLS.filter((skill) => skill.group === group)
         return (
-          <div key={group}>
-            <h3 className="reveal text-[1.25rem] mt-9 mb-3">{group}</h3>
-            <ul className="logo-list-group flex flex-wrap gap-y-2 gap-x-7">
+          <div key={group} className="border-b border-line pb-6">
+            <h3 className="reveal text-[1.25rem] mt-7 mb-3.5">{group}</h3>
+            <ul className="logo-list-group grid grid-cols-2 desk:grid-cols-3 gap-y-2.5 gap-x-6">
               {items.map((skill) => (
                 <li
                   key={skill.name}
-                  className="logo-list-item flex items-center gap-[0.6rem] py-[0.35rem]"
+                  className="logo-list-item flex items-center gap-[0.6rem] py-[0.25rem]"
                 >
                   <TechIcon src={skill.logo} name={skill.name} size="sm" />
-                  <span>{skill.name}</span>
+                  <span className="text-[0.95rem]">{skill.name}</span>
                 </li>
               ))}
             </ul>
@@ -73,17 +45,10 @@ export function AboutSection() {
       })}
 
       {/* Certificates */}
-      <h3 className="reveal text-[1.25rem] mt-9 mb-3">Certificates</h3>
+      <h3 className="reveal text-[1.25rem] mt-7 mb-3">Certificates</h3>
       <ul className="logo-list-group">
         {CERTIFICATIONS.map((cert) => (
-          <CredentialRow
-            key={cert.id}
-            name={cert.name}
-            logo={cert.logo}
-            institution={cert.institution}
-            organization={cert.issuer}
-            year={cert.year}
-          />
+          <CredentialRow key={cert.id} item={cert} />
         ))}
       </ul>
 

@@ -1,4 +1,4 @@
-import type { MouseEventHandler, ReactNode, Ref } from 'react'
+import type { MouseEventHandler, ReactNode } from 'react'
 
 export type LinkButtonVariant = 'primary' | 'outline' | 'icon'
 
@@ -11,7 +11,6 @@ interface LinkButtonProps {
   ariaLabel?: string
   onClick?: MouseEventHandler<HTMLAnchorElement>
   className?: string
-  ref?: Ref<HTMLAnchorElement>
 }
 
 const VARIANT_CLASSES: Record<LinkButtonVariant, string> = {
@@ -31,14 +30,12 @@ export function LinkButton({
   ariaLabel,
   onClick,
   className,
-  ref,
 }: LinkButtonProps) {
   const baseClasses = VARIANT_CLASSES[variant]
   const classes = className ? `${baseClasses} ${className}` : baseClasses
 
   return (
     <a
-      ref={ref}
       href={href}
       target={external ? '_blank' : undefined}
       rel={external ? 'noopener noreferrer' : undefined}

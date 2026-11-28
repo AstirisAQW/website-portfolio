@@ -1,36 +1,27 @@
+import type { Credential } from '../types/profile'
 import { TechIcon } from './TechIcon'
 
 interface CredentialRowProps {
-  name: string
-  logo: string
-  institution: string
-  organization?: string
-  year: string
-  honors?: string
+  item: Credential
 }
 
-export function CredentialRow({
-  name,
-  logo,
-  institution,
-  organization,
-  year,
-  honors,
-}: CredentialRowProps) {
+export function CredentialRow({ item }: CredentialRowProps) {
   return (
-    <li className="logo-list-item flex items-center gap-3 py-[0.35rem]">
-      <TechIcon src={logo} name={institution} size="lg" />
-      <span>
-        <strong className="font-semibold text-ink">{name}</strong>
-        <br />
-        {organization ?? institution}, {year}
-        {honors && (
-          <>
-            <br />
-            {honors}
-          </>
+    <li className="logo-list-item flex items-start gap-4 py-2">
+      <div className="pt-0.5">
+        <TechIcon src={item.logo} name={item.institution} size="xl" />
+      </div>
+      <div className="min-w-0 flex-1">
+        <strong className="block font-display text-[1.08rem] font-semibold text-ink leading-snug">
+          {item.name}
+        </strong>
+        <span className="block text-[0.95rem] text-body">
+          {item.organization}, <span className="font-mono text-[12px] text-soft">{item.year}</span>
+        </span>
+        {item.honors && (
+          <span className="block text-[0.92rem] text-soft mt-0.5">{item.honors}</span>
         )}
-      </span>
+      </div>
     </li>
   )
 }

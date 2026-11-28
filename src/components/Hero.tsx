@@ -1,10 +1,10 @@
 import { useRef } from 'react'
 import { SITE } from '../content/site'
+import { HERO_PARTS } from '../motion/heroParts'
+import { useHeroIntro } from '../motion/useHeroIntro'
 import { HeroActions } from './hero/HeroActions'
-import { HERO_PARTS } from './hero/heroParts'
 import { PortraitFrame } from './hero/PortraitFrame'
 import { StatusStrip } from './hero/StatusStrip'
-import { useHeroIntro } from './hero/useHeroIntro'
 import { Card } from './ui/Card'
 
 export function Hero() {

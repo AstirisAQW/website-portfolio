@@ -1,23 +1,28 @@
 import { useState } from 'react'
-import { scheduleScrollRefresh } from '../motion/scrollRefresh'
 
 interface TechIconProps {
   src: string
   name: string
-  size?: 'sm' | 'lg'
+  size?: 'sm' | 'xl'
 }
+
+const SIZE_CLASSES = {
+  sm: 'h-7 w-7 text-[11px]',
+  xl: 'h-14 w-14 text-sm',
+} as const
 
 export function TechIcon({ src, name, size = 'sm' }: TechIconProps) {
   const [failed, setFailed] = useState(false)
 
-  const dimensions = size === 'lg' ? 'h-12 w-12 text-xs' : 'h-7 w-7 text-[11px]'
+  const dimensions = SIZE_CLASSES[size]
 
   if (src && !failed) {
     return (
       <img
         src={src}
         alt=""
-        onLoad={scheduleScrollRefresh}
+        loading="lazy"
+        decoding="async"
         onError={() => setFailed(true)}
         className={`${dimensions} shrink-0 object-contain`}
       />
@@ -26,8 +31,7 @@ export function TechIcon({ src, name, size = 'sm' }: TechIconProps) {
 
   return (
     <span
-      role="img"
-      aria-label={name}
+      aria-hidden="true"
       className={`${dimensions} inline-flex shrink-0 items-center justify-center border border-line bg-card font-display font-medium text-soft select-none`}
     >
       {name.slice(0, 2)}

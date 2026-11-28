@@ -1,6 +1,6 @@
 import type { ReactNode, Ref } from 'react'
 
-type CardElement = 'header' | 'div' | 'section'
+type CardElement = 'header' | 'div'
 
 interface CardProps {
   as?: CardElement

@@ -1,11 +1,9 @@
 import { useRef } from 'react'
-import { gsap } from '../motion/gsap'
-import { scheduleScrollRefresh } from '../motion/scrollRefresh'
-import { EASE_NONE } from '../motion/constants'
-import { useMotion } from '../motion/useMotion'
-import { scrollToSection } from '../motion/smoothScroll'
-import { SECTIONS, type SectionId } from '../content/sections'
+import { SECTIONS } from '../content/sections'
 import { SITE } from '../content/site'
+import { scrollToSection } from '../motion/smoothScroll'
+import { useSidebarStarMotion } from '../motion/useSectionMotion'
+import type { SectionId } from '../types/section'
 
 interface SidebarProps {
   activeSection: SectionId
@@ -14,26 +12,7 @@ interface SidebarProps {
 export function Sidebar({ activeSection }: SidebarProps) {
   const sidebarRef = useRef<HTMLElement>(null)
 
-  useMotion(
-    sidebarRef,
-    () => {
-      gsap.fromTo(
-        '.sidebar-star',
-        { rotation: 0 },
-        {
-          rotation: 90,
-          ease: EASE_NONE,
-          scrollTrigger: {
-            trigger: document.documentElement,
-            start: 'top top',
-            end: 'bottom bottom',
-            scrub: true,
-          },
-        },
-      )
-    },
-    { desktopOnly: true },
-  )
+  useSidebarStarMotion(sidebarRef)
 
   const handleNavClick = (sectionId: SectionId) => {
     scrollToSection(sectionId)
@@ -50,7 +29,8 @@ export function Sidebar({ activeSection }: SidebarProps) {
           <img
             src={SITE.images.star.src}
             alt=""
-            onLoad={scheduleScrollRefresh}
+            width={SITE.images.star.width}
+            height={SITE.images.star.height}
             className="sidebar-star w-[140px] max-w-full h-auto block select-none"
           />
         </div>
