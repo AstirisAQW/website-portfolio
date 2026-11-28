@@ -3,52 +3,36 @@
     "width": 500,
     "height": 500
   },
-  "astiris.png": {
-    "width": 500,
-    "height": 500
-  },
   "background-1.png": {
-    "width": 2000,
-    "height": 1863
-  },
-  "blackjack-in-mips.png": {
-    "width": 1920,
-    "height": 1030
+    "width": 1200,
+    "height": 1118
   },
   "bubble-merge-hybrid-sort.png": {
-    "width": 1920,
-    "height": 1080
+    "width": 600,
+    "height": 338
   },
   "cisco-networking-basics-badge.png": {
-    "width": 650,
-    "height": 650
+    "width": 112,
+    "height": 112
   },
   "dfa-nfa-simulator.png": {
-    "width": 1920,
-    "height": 1080
+    "width": 600,
+    "height": 338
   },
   "dymon.png": {
-    "width": 819,
-    "height": 440
+    "width": 600,
+    "height": 322
   },
   "edelweiss-e-commerce.png": {
-    "width": 1584,
-    "height": 762
-  },
-  "forecasteam.png": {
-    "width": 1606,
-    "height": 945
+    "width": 600,
+    "height": 289
   },
   "joseph-deysolong-grad-portrait-transparent.png": {
-    "width": 1414,
-    "height": 2000
-  },
-  "joseph-deysolong-grad-portrait.png": {
-    "width": 1414,
-    "height": 2000
+    "width": 566,
+    "height": 800
   },
   "ustp-for-light-bg-1398x1536.png": {
-    "width": 1398,
-    "height": 1536
+    "width": 102,
+    "height": 112
   }
 }
