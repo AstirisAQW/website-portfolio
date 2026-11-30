@@ -29,9 +29,7 @@ export function Sidebar({ activeSection }: SidebarProps) {
           <img
             src={SITE.images.star.src}
             alt=""
-            width={SITE.images.star.width}
-            height={SITE.images.star.height}
-            className="sidebar-star w-[140px] max-w-full h-auto block select-none"
+            className="sidebar-star w-[140px] aspect-square max-w-full h-auto block select-none"
           />
         </div>
 

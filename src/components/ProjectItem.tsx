@@ -14,8 +14,6 @@ export function ProjectItem({ project }: ProjectItemProps) {
           <img
             src={project.image.src}
             alt={project.image.alt}
-            width={project.image.width}
-            height={project.image.height}
             loading="lazy"
             decoding="async"
             className="block w-full h-auto object-cover"
