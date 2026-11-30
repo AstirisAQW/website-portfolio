@@ -33,20 +33,12 @@ export const PROJECTS: Project[] = [
     image: imageRef('edelweiss-e-commerce.png', 'Screenshot of Edelweiss E-commerce'),
   },
   {
-    id: 'bubble-merge-hybrid-sort',
-    title: 'Hybrid Merge Sort',
-    summary:
-      'A benchmark study of merge sort that switches to bubble sort on small sub-arrays. The repository has the paper and the benchmarks.',
-    stack: ['C++'],
-    sourceUrl: 'https://github.com/HarV1821/BubbleMergeHybridSort',
-    image: imageRef('bubble-merge-hybrid-sort.png', 'Screenshot of Hybrid Merge Sort'),
-  },
-  {
     id: 'autogradequiz',
     title: 'AutoGradeQuiz',
     summary:
       'A grading app that reads scans of multiple-choice answer sheets and scores them against an answer key.',
     stack: ['Python', 'Image processing'],
     sourceUrl: 'https://github.com/AstirisAQW/AutoGradeQuiz',
+    image: imageRef('autogradequiz.png', 'Screenshot of AutoGradeQuiz'),
   },
 ]

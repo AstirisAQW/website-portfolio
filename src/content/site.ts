@@ -7,9 +7,6 @@ export const SITE: SiteConfig = {
     role: 'Software Engineer',
     shortBio:
       'Computer Science graduate from USTP (Cum Laude, DOST-SEI Scholar) building full-stack web applications, graph machine learning tools, and applied computer vision systems.',
-    availability: 'Available for Software Engineering Roles',
-    location: 'Cagayan de Oro, Philippines',
-    badge: "USTP '26 · Cum Laude · DOST Scholar",
   },
   links: {
     github: 'https://github.com/AstirisAQW',
@@ -19,8 +16,8 @@ export const SITE: SiteConfig = {
     linkedinIconUrl: asset('logos/linkedin.svg'),
   },
   resume: {
-    url: asset('joseph-deysolong-resume.pdf'),
-    fileName: 'joseph-deysolong-resume.pdf',
+    url: asset('Resume_Deysolong_Joseph.pdf'),
+    fileName: 'Resume_Deysolong_Joseph.pdf',
   },
   images: {
     portrait: imageRef(
