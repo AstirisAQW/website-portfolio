@@ -4,7 +4,6 @@ import { HERO_PARTS } from '../motion/heroParts'
 import { useHeroIntro } from '../motion/useHeroIntro'
 import { HeroActions } from './hero/HeroActions'
 import { PortraitFrame } from './hero/PortraitFrame'
-import { StatusStrip } from './hero/StatusStrip'
 import { Card } from './ui/Card'
 
 export function Hero() {
@@ -21,11 +20,8 @@ export function Hero() {
       id="top"
       className="relative overflow-hidden mb-5 desk:mb-8 pb-10 desk:pb-14"
     >
-      {/* Status Strip */}
-      <StatusStrip />
-
       {/* Hero Grid */}
-      <div className="relative grid grid-cols-1 desk:grid-cols-[var(--spacing-portrait)_1fr] justify-items-center desk:justify-items-stretch text-center desk:text-left gap-10 desk:gap-16 items-center pt-10 desk:pt-12">
+      <div className="relative grid grid-cols-1 desk:grid-cols-[var(--spacing-portrait)_1fr] justify-items-center desk:justify-items-stretch text-center desk:text-left gap-10 desk:gap-16 items-center pt-4 desk:pt-6">
         <PortraitFrame headerRef={headerRef} />
 
         {/* Hero Text */}

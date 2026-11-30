@@ -5,9 +5,6 @@ export interface SiteConfig {
     name: string
     role: string
     shortBio: string
-    availability: string
-    location: string
-    badge: string
   }
   links: {
     github: string

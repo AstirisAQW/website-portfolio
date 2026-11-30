@@ -1,7 +1,6 @@
 import { SITE } from '../../content/site'
 import { HERO_PARTS } from '../../motion/heroParts'
-import { scrollToSection } from '../../motion/smoothScroll'
-import { ArrowDownIcon, EyeIcon, MailIcon } from '../ui/Icons'
+import { EyeIcon, MailIcon } from '../ui/Icons'
 import { LinkButton } from '../ui/LinkButton'
 
 const SOCIAL_ICONS = [
@@ -42,18 +41,6 @@ export function HeroActions() {
       <LinkButton variant="primary" href={SITE.resume.url} external className={HERO_PARTS.action}>
         <EyeIcon />
         <span>View resume</span>
-      </LinkButton>
-      <LinkButton
-        variant="outline"
-        href="#projects"
-        onClick={(e) => {
-          e.preventDefault()
-          scrollToSection('projects')
-        }}
-        className={HERO_PARTS.action}
-      >
-        <span>View projects</span>
-        <ArrowDownIcon />
       </LinkButton>
       <SocialActionLinks />
     </div>
