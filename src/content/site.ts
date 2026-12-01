@@ -8,10 +8,13 @@ export const SITE: SiteConfig = {
     shortBio:
       'Computer Science graduate from USTP (Cum Laude, DOST-SEI Scholar) building full-stack web applications, graph machine learning tools, and applied computer vision systems.',
   },
+  aboutLead:
+    'I build software where algorithmic rigor meets practical product engineering—from temporal graph anomaly detection in PyTorch to full-stack TypeScript web platforms and automated grading tools.',
   links: {
     github: 'https://github.com/AstirisAQW',
     linkedin: 'https://www.linkedin.com/in/joseph-deysolong/',
-    email: 'mailto:deysolongjoseph@gmail.com',
+    email: 'mailto:joseph.deysolong624@gmail.com',
+    emailAddress: 'joseph.deysolong624@gmail.com',
     githubIconUrl: asset('logos/github.svg'),
     linkedinIconUrl: asset('logos/linkedin.svg'),
   },
@@ -25,7 +28,7 @@ export const SITE: SiteConfig = {
       'Joseph Deysolong in graduation attire',
     ),
     star: imageRef('astiris-star.png', ''),
-    texture: asset('/background-1.png'),
+    texture: asset('background-1.png'),
   },
   copyrightYear: '2026',
 }

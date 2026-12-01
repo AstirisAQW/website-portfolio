@@ -6,5 +6,6 @@ export interface Project {
   summary: string
   stack: string[]
   sourceUrl: string
+  demoUrl?: string
   image?: ImageRef
 }

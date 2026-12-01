@@ -6,10 +6,12 @@ export interface SiteConfig {
     role: string
     shortBio: string
   }
+  aboutLead: string
   links: {
     github: string
     linkedin: string
     email: string
+    emailAddress: string
     githubIconUrl: string
     linkedinIconUrl: string
   }
