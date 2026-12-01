@@ -18,7 +18,7 @@ export function Hero() {
       as="header"
       ref={headerRef}
       id="top"
-      className="relative overflow-hidden mb-5 desk:mb-8 pb-10 desk:pb-14"
+      className="relative overflow-hidden mb-5 desk:mb-8 pb-10 desk:pb-14 focus:outline-none"
     >
       {/* Hero Grid */}
       <div className="relative grid grid-cols-1 desk:grid-cols-[var(--spacing-portrait)_1fr] justify-items-center desk:justify-items-stretch text-center desk:text-left gap-10 desk:gap-16 items-center pt-4 desk:pt-6">

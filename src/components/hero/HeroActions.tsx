@@ -18,6 +18,7 @@ function SocialActionLinks() {
           href={item.href}
           external
           ariaLabel={item.label}
+          title={item.label}
           className={HERO_PARTS.action}
         >
           <img src={item.src} alt="" className="w-[22px] h-[22px] object-contain" />
@@ -26,7 +27,8 @@ function SocialActionLinks() {
       <LinkButton
         variant="icon"
         href={SITE.links.email}
-        ariaLabel="Email"
+        ariaLabel={`Email ${SITE.links.emailAddress}`}
+        title={`Email (${SITE.links.emailAddress})`}
         className={HERO_PARTS.action}
       >
         <MailIcon />
@@ -38,9 +40,15 @@ function SocialActionLinks() {
 export function HeroActions() {
   return (
     <div className="flex flex-wrap items-center justify-center desk:justify-start gap-3 mt-7">
-      <LinkButton variant="primary" href={SITE.resume.url} external className={HERO_PARTS.action}>
+      <LinkButton
+        variant="primary"
+        href={SITE.resume.url}
+        external
+        title="Open resume PDF in new tab"
+        className={HERO_PARTS.action}
+      >
         <EyeIcon />
-        <span>View resume</span>
+        <span>View resume (PDF)</span>
       </LinkButton>
       <SocialActionLinks />
     </div>

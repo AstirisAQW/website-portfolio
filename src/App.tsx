@@ -22,7 +22,7 @@ export default function App() {
   return (
     <div ref={appRef} className="relative isolate min-h-screen font-body text-body antialiased">
       <BackgroundTexture />
-      <div className="w-full max-w-[calc(1040px+3rem)] mx-auto px-6 pt-8">
+      <div className="w-full max-w-[calc(1040px+3rem)] mx-auto px-4 desk:px-6 pt-8">
         <Hero />
         <Card>
           <div className="grid grid-cols-1 desk:grid-cols-[var(--spacing-side)_minmax(0,var(--spacing-content))] justify-center gap-0 desk:gap-gap">

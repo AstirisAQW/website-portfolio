@@ -7,7 +7,7 @@ interface CredentialRowProps {
 
 export function CredentialRow({ item }: CredentialRowProps) {
   return (
-    <li className="logo-list-item flex items-start gap-4 py-2">
+    <li className="flex items-start gap-4 py-2">
       <div className="pt-0.5">
         <TechIcon src={item.logo} name={item.institution} size="xl" />
       </div>
@@ -16,7 +16,8 @@ export function CredentialRow({ item }: CredentialRowProps) {
           {item.name}
         </strong>
         <span className="block text-[0.95rem] text-body">
-          {item.organization}, <span className="font-mono text-[12px] text-soft">{item.year}</span>
+          {item.organization},{' '}
+          <span className="font-body text-[0.88rem] text-soft tabular-nums">{item.year}</span>
         </span>
         {item.honors && (
           <span className="block text-[0.92rem] text-soft mt-0.5">{item.honors}</span>
