@@ -13,8 +13,7 @@
   --color-sand: #ece4cf;
   --color-ink: #2b3745;
   --color-body: #444e5a;
-  --color-soft: #66707c;
-  --color-faint: #aab1ba;
+  --color-soft: #54606e;
   --color-line: #d4d1c7;
   --color-accent: #a8322a;
   --color-accent-hover: #8a2822;
@@ -29,6 +28,7 @@
   --radius-panel: 28px;
   --radius-panel-sm: 20px;
   --radius-strip: 10px;
+  --radius-thumb: 6px;
   --radius-btn: 4px;
 }
 
@@ -65,6 +65,9 @@ html.lenis body {
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
     color-scheme: light;
+    caret-color: var(--color-accent);
+    scrollbar-color: var(--color-line) var(--color-ground);
+    scrollbar-gutter: stable;
   }
 
   body {
@@ -89,15 +92,22 @@ html.lenis body {
     font-weight: 500;
     line-height: 1.15;
     margin: 0;
+    text-wrap: balance;
+  }
+
+  h1,
+  h2 {
+    letter-spacing: -0.02em;
   }
 
   p {
     margin: 0 0 1rem;
-    max-width: 62ch;
+    max-width: 65ch;
   }
 
   a {
     color: var(--color-accent);
+    text-underline-offset: 4px;
   }
 
   ul {
