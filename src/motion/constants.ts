@@ -4,6 +4,7 @@ export const MQ_DESKTOP = '(min-width: 860px)'
 export const MQ_FINE_POINTER = '(pointer: fine)'
 
 export const SCROLL_OFFSET = -16
+export const SCROLL_OFFSET_MOBILE = -64
 
 export const EASE_OUT = 'power3.out'
 export const EASE_EXPO = 'expo.out'

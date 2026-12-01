@@ -1,7 +1,14 @@
 import { useEffect } from 'react'
 import Lenis from 'lenis'
 import { gsap, ScrollTrigger } from './gsap'
-import { DURATION_LENIS, DURATION_SCROLL, MQ_REDUCED_MOTION, SCROLL_OFFSET } from './constants'
+import {
+  DURATION_LENIS,
+  DURATION_SCROLL,
+  MQ_DESKTOP,
+  MQ_REDUCED_MOTION,
+  SCROLL_OFFSET,
+  SCROLL_OFFSET_MOBILE,
+} from './constants'
 
 let lenisInstance: Lenis | null = null
 
@@ -52,21 +59,53 @@ export function useSmoothScroll(): void {
   }, [])
 }
 
-export function scrollToSection(id: string, offset: number = SCROLL_OFFSET): void {
+export function setScrollLocked(locked: boolean): void {
+  if (typeof document !== 'undefined') {
+    document.documentElement.classList.toggle('lenis-stopped', locked)
+  }
+  if (lenisInstance) {
+    if (locked) {
+      lenisInstance.stop()
+    } else {
+      lenisInstance.start()
+    }
+  }
+}
+
+export function scrollToSection(id: string, offset?: number): void {
   const selector = id.startsWith('#') ? id : `#${id}`
+  const resolvedOffset =
+    offset ??
+    (typeof window !== 'undefined' && !window.matchMedia(MQ_DESKTOP).matches
+      ? SCROLL_OFFSET_MOBILE
+      : SCROLL_OFFSET)
+
+  if (typeof window !== 'undefined') {
+    window.history.pushState(null, '', selector)
+  }
 
   if (lenisInstance) {
     lenisInstance.scrollTo(selector, {
-      offset,
+      offset: resolvedOffset,
       duration: DURATION_SCROLL,
       easing: easeOutExpo,
     })
   } else if (typeof window !== 'undefined') {
     const el = document.querySelector(selector)
     if (el) {
-      const top = el.getBoundingClientRect().top + window.scrollY + offset
+      const top = el.getBoundingClientRect().top + window.scrollY + resolvedOffset
       const isReducedMotion = window.matchMedia(MQ_REDUCED_MOTION).matches
       window.scrollTo({ top, behavior: isReducedMotion ? 'auto' : 'smooth' })
+    }
+  }
+
+  if (typeof document !== 'undefined') {
+    const targetEl = document.querySelector<HTMLElement>(selector)
+    if (targetEl) {
+      if (!targetEl.hasAttribute('tabindex')) {
+        targetEl.setAttribute('tabindex', '-1')
+      }
+      targetEl.focus({ preventScroll: true })
     }
   }
 }

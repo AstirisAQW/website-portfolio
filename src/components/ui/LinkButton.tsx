@@ -9,6 +9,7 @@ interface LinkButtonProps {
   external?: boolean
   download?: string
   ariaLabel?: string
+  title?: string
   onClick?: MouseEventHandler<HTMLAnchorElement>
   className?: string
 }
@@ -28,6 +29,7 @@ export function LinkButton({
   external,
   download,
   ariaLabel,
+  title,
   onClick,
   className,
 }: LinkButtonProps) {
@@ -41,6 +43,7 @@ export function LinkButton({
       rel={external ? 'noopener noreferrer' : undefined}
       download={download}
       aria-label={ariaLabel}
+      title={title}
       onClick={onClick}
       className={classes}
     >
