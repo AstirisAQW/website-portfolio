@@ -1,4 +1,4 @@
-import type { SkillGroup, SkillItem } from '../types/skill'
+import type { SkillGroup, SkillItem } from '../types'
 import { asset } from '../utils/asset'
 
 export const SKILL_GROUPS: readonly SkillGroup[] = [
@@ -7,7 +7,6 @@ export const SKILL_GROUPS: readonly SkillGroup[] = [
 ]
 
 export const SKILLS: readonly SkillItem[] = [
-  // Programming languages
   {
     name: 'C++',
     logo: asset('logos/cplusplus.svg'),
@@ -28,8 +27,6 @@ export const SKILLS: readonly SkillItem[] = [
     logo: asset('logos/javascript.svg'),
     group: 'Programming languages',
   },
-
-  // Frameworks, libraries, and tools
   {
     name: 'React',
     logo: asset('logos/react.svg'),

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import type { SectionId } from '../types/section'
+import type { SectionId } from '../types'
 
 const OBSERVER_ROOT_MARGIN = '-40% 0px -55% 0px'
 const PAGE_END_THRESHOLD_PX = 2
@@ -11,25 +11,23 @@ function isAtPageEnd(): boolean {
   )
 }
 
-/** Returns the id of the section crossing a thin band near the middle of the viewport. */
 export function useActiveSection(ids: readonly SectionId[]): SectionId {
   const [active, setActive] = useState<SectionId>(ids[0] ?? 'about')
 
   useEffect(() => {
     const lastId = ids[ids.length - 1] ?? 'resume'
     let latestIntersecting: SectionId = ids[0] ?? 'about'
-    let framePending = false
+    let frameId: number | null = null
 
     const updateActive = () => {
-      framePending = false
+      frameId = null
       const next = latestIntersecting === lastId || isAtPageEnd() ? lastId : latestIntersecting
       setActive((prev) => (prev === next ? prev : next))
     }
 
     const handleScroll = () => {
-      if (framePending) return
-      framePending = true
-      window.requestAnimationFrame(updateActive)
+      if (frameId !== null) return
+      frameId = window.requestAnimationFrame(updateActive)
     }
 
     const observer = new IntersectionObserver(
@@ -53,6 +51,7 @@ export function useActiveSection(ids: readonly SectionId[]): SectionId {
 
     return () => {
       window.removeEventListener('scroll', handleScroll)
+      if (frameId !== null) window.cancelAnimationFrame(frameId)
       observer.disconnect()
     }
   }, [ids])

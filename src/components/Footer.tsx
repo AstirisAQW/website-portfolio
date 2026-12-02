@@ -1,5 +1,5 @@
 import { SITE } from '../content/site'
-import { scrollToSection } from '../motion/smoothScroll'
+import { scrollToSection } from '../utils/scroll'
 
 export function Footer() {
   return (

@@ -1,4 +1,4 @@
-import type { SectionId, SectionInfo } from '../types/section'
+import type { SectionId, SectionInfo } from '../types'
 
 export const SECTIONS = [
   { id: 'about', label: 'About' },

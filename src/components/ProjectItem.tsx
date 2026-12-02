@@ -1,6 +1,6 @@
 import { useRef } from 'react'
-import { setScrollLocked } from '../motion/smoothScroll'
-import type { Project } from '../types/project'
+import type { Project } from '../types'
+import { setScrollLocked } from '../utils/scroll'
 import { ExternalLinkIcon, GitHubIcon } from './ui/Icons'
 
 interface ProjectItemProps {
@@ -23,7 +23,6 @@ export function ProjectItem({ project }: ProjectItemProps) {
 
   return (
     <article className="grid grid-cols-1 desk:grid-cols-[200px_1fr] gap-5 desk:gap-6 items-start border-t border-line py-8 first:border-t-0 first:pt-2 last:pb-0">
-      {/* Left Column: Click-to-Enlarge Visual Thumbnail (or typographic tile when no screenshot exists) */}
       {project.image ? (
         <>
           <button
@@ -47,7 +46,6 @@ export function ProjectItem({ project }: ProjectItemProps) {
 
           <dialog
             ref={dialogRef}
-            data-lenis-prevent
             aria-labelledby={dialogTitleId}
             onClose={() => setScrollLocked(false)}
             onClick={(e) => {
@@ -94,14 +92,13 @@ export function ProjectItem({ project }: ProjectItemProps) {
         </div>
       )}
 
-      {/* Right Column: Structured Project Hierarchy */}
       <div className="min-w-0">
         <h3 className="text-[1.35rem] text-ink leading-snug mb-1.5">
           {project.image ? (
             <button
               type="button"
               onClick={openLightbox}
-              className="cursor-pointer border-0 bg-transparent p-0 text-left font-inherit text-inherit transition-colors hover:text-accent"
+              className="cursor-pointer border-0 bg-transparent p-0 text-left text-inherit transition-colors hover:text-accent"
             >
               {project.title}
             </button>

@@ -1,4 +1,4 @@
-import type { MouseEventHandler, ReactNode } from 'react'
+import type { CSSProperties, MouseEventHandler, ReactNode } from 'react'
 
 export type LinkButtonVariant = 'primary' | 'outline' | 'icon'
 
@@ -12,6 +12,7 @@ interface LinkButtonProps {
   title?: string
   onClick?: MouseEventHandler<HTMLAnchorElement>
   className?: string
+  style?: CSSProperties
 }
 
 const VARIANT_CLASSES: Record<LinkButtonVariant, string> = {
@@ -32,6 +33,7 @@ export function LinkButton({
   title,
   onClick,
   className,
+  style,
 }: LinkButtonProps) {
   const baseClasses = VARIANT_CLASSES[variant]
   const classes = className ? `${baseClasses} ${className}` : baseClasses
@@ -46,6 +48,7 @@ export function LinkButton({
       title={title}
       onClick={onClick}
       className={classes}
+      style={style}
     >
       {children}
     </a>

@@ -1,7 +1,7 @@
 import { useSyncExternalStore } from 'react'
 import { getSectionLabel } from '../content/sections'
 import { SITE } from '../content/site'
-import { MQ_DESKTOP } from '../motion/constants'
+import { MQ_DESKTOP } from '../utils/scroll'
 import { DownloadIcon, ExternalLinkIcon } from './ui/Icons'
 import { LinkButton } from './ui/LinkButton'
 
@@ -29,7 +29,6 @@ export function ResumeSection() {
     >
       <h2 className="reveal text-[2.1rem] mb-4">{getSectionLabel('resume')}</h2>
 
-      {/* Mobile / Tablet Resume Summary Strip (shown when the inline PDF embed is unmounted below 860px) */}
       {!isDesktop && (
         <div className="mb-4 rounded-strip border border-line bg-card p-4">
           <p className="mb-1 font-display text-[0.98rem] font-medium text-ink">
@@ -42,7 +41,6 @@ export function ResumeSection() {
         </div>
       )}
 
-      {/* Primary Action Buttons (placed before the PDF viewer for immediate keyboard and desktop access) */}
       <div className="flex flex-wrap items-center gap-3 mb-5">
         <LinkButton variant="primary" href={SITE.resume.url} external>
           <ExternalLinkIcon />
@@ -55,12 +53,8 @@ export function ResumeSection() {
         </LinkButton>
       </div>
 
-      {/* Inline PDF Preview (mounted and shown only from 860px up) */}
       {isDesktop && (
-        <div
-          data-lenis-prevent
-          className="overflow-hidden rounded-strip border border-line bg-card"
-        >
+        <div className="overflow-hidden rounded-strip border border-line bg-card">
           <object
             data={`${SITE.resume.url}#view=FitH`}
             type="application/pdf"

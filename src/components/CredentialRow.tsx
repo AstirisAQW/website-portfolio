@@ -1,4 +1,4 @@
-import type { Credential } from '../types/profile'
+import type { Credential } from '../types'
 import { TechIcon } from './TechIcon'
 
 interface CredentialRowProps {

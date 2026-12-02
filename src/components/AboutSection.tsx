@@ -11,7 +11,6 @@ export function AboutSection() {
       <h2 className="reveal text-[2.1rem] mb-4">{getSectionLabel('about')}</h2>
       <p className="text-[1.02rem] leading-[1.68] text-body mb-2">{SITE.aboutLead}</p>
 
-      {/* Education */}
       <h3 className="text-[1.25rem] mt-9 mb-3">Education</h3>
       <ul className="border-b border-line pb-6">
         {EDUCATION.map((edu) => (
@@ -19,7 +18,6 @@ export function AboutSection() {
         ))}
       </ul>
 
-      {/* Three Skill Groups in a Tabular Grid */}
       {SKILL_GROUPS.map((group) => {
         const items = SKILLS.filter((skill) => skill.group === group)
         return (
@@ -37,7 +35,6 @@ export function AboutSection() {
         )
       })}
 
-      {/* Certificates */}
       <h3 className="text-[1.25rem] mt-7 mb-3">Certificates</h3>
       <ul>
         {CERTIFICATIONS.map((cert) => (
@@ -45,7 +42,6 @@ export function AboutSection() {
         ))}
       </ul>
 
-      {/* Section Divider */}
       <div
         aria-hidden="true"
         className="section-divider mt-[4.5rem] h-[1px] w-full origin-left bg-line"

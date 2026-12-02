@@ -1,4 +1,4 @@
-import type { Credential } from '../types/profile'
+import type { Credential } from '../types'
 import { asset } from '../utils/asset'
 
 export const EDUCATION: readonly Credential[] = [

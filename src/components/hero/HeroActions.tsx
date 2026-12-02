@@ -1,40 +1,10 @@
+import type { CSSProperties } from 'react'
 import { SITE } from '../../content/site'
-import { HERO_PARTS } from '../../motion/heroParts'
-import { EyeIcon, MailIcon } from '../ui/Icons'
+import { EyeIcon, GitHubIcon, MailIcon } from '../ui/Icons'
 import { LinkButton } from '../ui/LinkButton'
 
-const SOCIAL_ICONS = [
-  { label: 'GitHub', href: SITE.links.github, src: SITE.links.githubIconUrl },
-  { label: 'LinkedIn', href: SITE.links.linkedin, src: SITE.links.linkedinIconUrl },
-]
-
-function SocialActionLinks() {
-  return (
-    <>
-      {SOCIAL_ICONS.map((item) => (
-        <LinkButton
-          key={item.label}
-          variant="icon"
-          href={item.href}
-          external
-          ariaLabel={item.label}
-          title={item.label}
-          className={HERO_PARTS.action}
-        >
-          <img src={item.src} alt="" className="w-[22px] h-[22px] object-contain" />
-        </LinkButton>
-      ))}
-      <LinkButton
-        variant="icon"
-        href={SITE.links.email}
-        ariaLabel={`Email ${SITE.links.emailAddress}`}
-        title={`Email (${SITE.links.emailAddress})`}
-        className={HERO_PARTS.action}
-      >
-        <MailIcon />
-      </LinkButton>
-    </>
-  )
+function delayStyle(index: number): CSSProperties {
+  return { '--anim-delay': `${0.38 + index * 0.07}s` } as CSSProperties
 }
 
 export function HeroActions() {
@@ -45,12 +15,47 @@ export function HeroActions() {
         href={SITE.resume.url}
         external
         title="Open resume PDF in new tab"
-        className={HERO_PARTS.action}
+        className="hero-action"
+        style={delayStyle(0)}
       >
         <EyeIcon />
         <span>View resume (PDF)</span>
       </LinkButton>
-      <SocialActionLinks />
+
+      <LinkButton
+        variant="icon"
+        href={SITE.links.github}
+        external
+        ariaLabel="GitHub"
+        title="GitHub"
+        className="hero-action"
+        style={delayStyle(1)}
+      >
+        <GitHubIcon className="w-[21px] h-[21px]" />
+      </LinkButton>
+
+      <LinkButton
+        variant="icon"
+        href={SITE.links.linkedin}
+        external
+        ariaLabel="LinkedIn"
+        title="LinkedIn"
+        className="hero-action"
+        style={delayStyle(2)}
+      >
+        <img src={SITE.links.linkedinIconUrl} alt="" className="w-[22px] h-[22px] object-contain" />
+      </LinkButton>
+
+      <LinkButton
+        variant="icon"
+        href={SITE.links.email}
+        ariaLabel={`Email ${SITE.links.emailAddress}`}
+        title={`Email (${SITE.links.emailAddress})`}
+        className="hero-action"
+        style={delayStyle(3)}
+      >
+        <MailIcon />
+      </LinkButton>
     </div>
   )
 }

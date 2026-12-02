@@ -1,4 +1,4 @@
-import type { SiteConfig } from '../types/site'
+import type { SiteConfig } from '../types'
 import { asset, imageRef } from '../utils/asset'
 
 export const SITE: SiteConfig = {
@@ -15,7 +15,6 @@ export const SITE: SiteConfig = {
     linkedin: 'https://www.linkedin.com/in/joseph-deysolong/',
     email: 'mailto:joseph.deysolong624@gmail.com',
     emailAddress: 'joseph.deysolong624@gmail.com',
-    githubIconUrl: asset('logos/github.svg'),
     linkedinIconUrl: asset('logos/linkedin.svg'),
   },
   resume: {

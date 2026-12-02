@@ -1,9 +1,9 @@
 import { useRef } from 'react'
 import { SECTIONS } from '../content/sections'
 import { SITE } from '../content/site'
-import { scrollToSection } from '../motion/smoothScroll'
-import { useSidebarStarMotion } from '../motion/useSectionMotion'
-import type { SectionId } from '../types/section'
+import { useSidebarStarMotion } from '../hooks/useMotionEffects'
+import type { SectionId } from '../types'
+import { scrollToSection } from '../utils/scroll'
 import { ChevronRightIcon } from './ui/Icons'
 
 interface SidebarProps {
@@ -25,7 +25,6 @@ export function Sidebar({ activeSection }: SidebarProps) {
       className="sticky top-0 z-10 -mx-pad-sm bg-panel border-b border-line px-pad-sm desk:static desk:mx-0 desk:border-b-0 desk:px-0"
     >
       <div className="desk:sticky desk:top-[max(1rem,calc(50vh-9.6rem))] desk:mt-[4.5rem]">
-        {/* Star Image (Desktop Return-to-Top Landmark) */}
         <div className="hidden desk:flex justify-center pb-6">
           <a
             href="#top"
@@ -45,7 +44,6 @@ export function Sidebar({ activeSection }: SidebarProps) {
           </a>
         </div>
 
-        {/* Navigation Links */}
         <nav
           aria-label="Main"
           className="flex flex-row items-center justify-center gap-6 desk:mx-auto desk:w-fit desk:flex-col desk:items-start desk:gap-0"

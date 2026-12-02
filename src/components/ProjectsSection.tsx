@@ -16,7 +16,6 @@ export function ProjectsSection() {
         ))}
       </div>
 
-      {/* Section Divider */}
       <div
         aria-hidden="true"
         className="section-divider mt-[4.5rem] h-[1px] w-full origin-left bg-line"

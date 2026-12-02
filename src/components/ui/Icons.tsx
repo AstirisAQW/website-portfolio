@@ -85,9 +85,9 @@ export function DownloadIcon() {
   )
 }
 
-export function GitHubIcon() {
+export function GitHubIcon({ className = 'w-[15px] h-[15px]' }: { className?: string }) {
   return (
-    <svg viewBox="0 0 128 128" fill="currentColor" aria-hidden="true" className="w-[15px] h-[15px]">
+    <svg viewBox="0 0 128 128" fill="currentColor" aria-hidden="true" className={className}>
       <path
         fillRule="evenodd"
         clipRule="evenodd"

@@ -1,7 +1,28 @@
-import type { Project } from '../types/project'
+import type { Project } from '../types'
 import { imageRef } from '../utils/asset'
 
 export const PROJECTS: Project[] = [
+  {
+    id: 'autogradequiz',
+    title: 'AutoGradeQuiz',
+    summary:
+      'A grading app that reads scans of multiple-choice answer sheets and scores them against an answer key.',
+    stack: ['Python', 'OpenCV'],
+    sourceUrl: 'https://github.com/AstirisAQW/AutoGradeQuiz',
+    image: imageRef(
+      'autogradequiz.png',
+      'AutoGradeQuiz desktop interface showing a scanned multiple-choice answer sheet and automated score breakdown.',
+    ),
+  },
+  {
+    id: 'code-map',
+    title: 'Code Map',
+    summary:
+      'A browser tool that turns a local folder or public GitHub repository into a graph of files and the imports between them. You can read the code in each node and search across files and symbols.',
+    stack: ['TypeScript', 'React', 'React Flow', 'Tailwind CSS', 'Vitest'],
+    sourceUrl: 'https://github.com/AstirisAQW/code-map',
+    image: imageRef('codecanvas.png', 'Screenshot of Code Map showing a graph of file nodes connected by import arrows'),
+  },
   {
     id: 'dymon',
     title: 'DyMoN',
@@ -36,18 +57,6 @@ export const PROJECTS: Project[] = [
     image: imageRef(
       'edelweiss-e-commerce.png',
       'Edelweiss storefront catalog and product view built with React, TypeScript, and Supabase.',
-    ),
-  },
-  {
-    id: 'autogradequiz',
-    title: 'AutoGradeQuiz',
-    summary:
-      'A grading app that reads scans of multiple-choice answer sheets and scores them against an answer key.',
-    stack: ['Python', 'OpenCV'],
-    sourceUrl: 'https://github.com/AstirisAQW/AutoGradeQuiz',
-    image: imageRef(
-      'autogradequiz.png',
-      'AutoGradeQuiz desktop interface showing a scanned multiple-choice answer sheet and automated score breakdown.',
     ),
   },
 ]
