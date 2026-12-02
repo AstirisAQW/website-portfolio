@@ -15,13 +15,13 @@ export const PROJECTS: Project[] = [
     ),
   },
   {
-    id: 'code-map',
-    title: 'Code Map',
+    id: 'code-canvas',
+    title: 'Code Canvas',
     summary:
       'A browser tool that turns a local folder or public GitHub repository into a graph of files and the imports between them. You can read the code in each node and search across files and symbols.',
     stack: ['TypeScript', 'React', 'React Flow', 'Tailwind CSS', 'Vitest'],
-    sourceUrl: 'https://github.com/AstirisAQW/code-map',
-    image: imageRef('codecanvas.png', 'Screenshot of Code Map showing a graph of file nodes connected by import arrows'),
+    sourceUrl: 'https://github.com/AstirisAQW/code-canvas',
+    image: imageRef('codecanvas.png', 'Screenshot of Code Canvas showing a graph of file nodes connected by import arrows'),
   },
   {
     id: 'dymon',
