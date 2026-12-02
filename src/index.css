@@ -3,30 +3,25 @@
 @theme {
   --breakpoint-desk: 860px;
 
-  --font-display: 'Tomorrow', system-ui, sans-serif;
-  --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Geist', system-ui, -apple-system, sans-serif;
+  --font-body: 'Geist', system-ui, -apple-system, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
-  --color-ground: #f9f9f7;
+  --color-ground: #fafaf8;
   --color-panel: #ffffff;
-  --color-card: #f3f2ee;
-  --color-sand: #ece4cf;
-  --color-ink: #2b3745;
-  --color-body: #444e5a;
-  --color-soft: #54606e;
-  --color-line: #d4d1c7;
+  --color-card: #f5f4f0;
+  --color-sand: #f0e8d6;
+  --color-ink: #1e293b;
+  --color-body: #475569;
+  --color-soft: #526071;
+  --color-line: #e2e0d8;
   --color-accent: #a8322a;
   --color-accent-hover: #8a2822;
 
   --spacing-portrait: 260px;
-  --spacing-side: 150px;
-  --spacing-content: 652px;
+  --spacing-container: 1040px;
   --spacing-gap: 3rem;
-  --spacing-pad: 2.5rem;
-  --spacing-pad-sm: 1.5rem;
 
-  --radius-panel: 28px;
-  --radius-panel-sm: 20px;
   --radius-strip: 10px;
   --radius-thumb: 6px;
   --radius-btn: 4px;
@@ -83,7 +78,7 @@ html.scroll-locked {
     text-rendering: optimizeLegibility;
     color-scheme: light;
     caret-color: var(--color-accent);
-    scrollbar-color: var(--color-line) var(--color-ground);
+    scrollbar-color: var(--color-soft) var(--color-ground);
     scrollbar-gutter: stable;
   }
 
@@ -106,7 +101,7 @@ html.scroll-locked {
   h3 {
     color: var(--color-ink);
     font-family: var(--font-display);
-    font-weight: 500;
+    font-weight: 600;
     line-height: 1.15;
     margin: 0;
     text-wrap: balance;
@@ -114,7 +109,7 @@ html.scroll-locked {
 
   h1,
   h2 {
-    letter-spacing: -0.02em;
+    letter-spacing: -0.025em;
   }
 
   p {
@@ -139,23 +134,23 @@ html.scroll-locked {
 
 @media (prefers-reduced-motion: no-preference) {
   .hero-portrait-wipe {
-    animation: hero-wipe 0.95s cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation: hero-wipe 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
   }
 
   .hero-word {
-    animation: hero-word-rise 0.8s cubic-bezier(0.16, 1, 0.3, 1) var(--anim-delay, 0.1s) both;
+    animation: hero-word-rise 0.4s cubic-bezier(0.16, 1, 0.3, 1) var(--anim-delay, 0.04s) both;
   }
 
   .hero-role {
-    animation: hero-fade-up 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.25s both;
+    animation: hero-fade-up 0.38s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
   }
 
   .hero-lead {
-    animation: hero-fade-up 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.33s both;
+    animation: hero-fade-up 0.38s cubic-bezier(0.16, 1, 0.3, 1) 0.14s both;
   }
 
   .hero-action {
-    animation: hero-fade-up 0.65s cubic-bezier(0.16, 1, 0.3, 1) var(--anim-delay, 0.38s) both;
+    animation: hero-fade-up 0.35s cubic-bezier(0.16, 1, 0.3, 1) var(--anim-delay, 0.16s) both;
   }
 
   .reveal {
@@ -165,15 +160,6 @@ html.scroll-locked {
 
   .reveal[data-revealed='true'] {
     transform: translateY(0);
-  }
-
-  .section-divider {
-    transform: scaleX(0);
-    transition: transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
-  }
-
-  .section-divider[data-revealed='true'] {
-    transform: scaleX(1);
   }
 }
 
