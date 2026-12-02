@@ -1,5 +1,5 @@
 import { type RefObject, useEffect } from 'react'
-import { MQ_DESKTOP, MQ_FINE_POINTER, MQ_NO_REDUCED_MOTION } from '../utils/scroll'
+import { MQ_FINE_POINTER, MQ_NO_REDUCED_MOTION } from '../utils/scroll'
 
 const CUTOUT_DRIFT_PX = 6
 const ARCH_DRIFT_PX = -3
@@ -39,10 +39,12 @@ function bindScrollProgress(
 
   onMediaChange()
   window.addEventListener('scroll', onScroll, { passive: true })
+  window.addEventListener('resize', onScroll, { passive: true })
   mql.addEventListener('change', onMediaChange)
 
   return () => {
     window.removeEventListener('scroll', onScroll)
+    window.removeEventListener('resize', onScroll)
     mql.removeEventListener('change', onMediaChange)
     if (frameId !== null) window.cancelAnimationFrame(frameId)
     reset()
@@ -52,28 +54,55 @@ function bindScrollProgress(
 export function useScrollReveals(scope: RefObject<HTMLElement | null>): void {
   useEffect(() => {
     const root = scope.current
-    if (!root || !window.matchMedia(MQ_NO_REDUCED_MOTION).matches) return
+    if (!root) return
 
-    const targets = root.querySelectorAll<HTMLElement>('.reveal, .section-divider')
-    if (!targets.length) return
+    const mql = window.matchMedia(MQ_NO_REDUCED_MOTION)
+    let observer: IntersectionObserver | null = null
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            entry.target.setAttribute('data-revealed', 'true')
-            observer.unobserve(entry.target)
-          }
-        }
-      },
-      { rootMargin: '0px 0px -10% 0px' },
-    )
-
-    for (const el of targets) {
-      observer.observe(el)
+    const stopObserver = () => {
+      observer?.disconnect()
+      observer = null
     }
 
-    return () => observer.disconnect()
+    const startObserver = () => {
+      stopObserver()
+      const targets = root.querySelectorAll<HTMLElement>('.reveal')
+      if (!targets.length) return
+
+      observer = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting) {
+              entry.target.setAttribute('data-revealed', 'true')
+              observer?.unobserve(entry.target)
+            }
+          }
+        },
+        { rootMargin: '0px 0px -10% 0px' },
+      )
+
+      for (const el of targets) {
+        if (el.getAttribute('data-revealed') !== 'true') {
+          observer.observe(el)
+        }
+      }
+    }
+
+    const handleMediaChange = () => {
+      if (mql.matches) {
+        startObserver()
+      } else {
+        stopObserver()
+      }
+    }
+
+    handleMediaChange()
+    mql.addEventListener('change', handleMediaChange)
+
+    return () => {
+      stopObserver()
+      mql.removeEventListener('change', handleMediaChange)
+    }
   }, [scope])
 }
 
@@ -94,23 +123,6 @@ export function useTextureParallax(ref: RefObject<HTMLElement | null>): void {
   }, [ref])
 }
 
-export function useSidebarStarMotion(scope: RefObject<HTMLElement | null>): void {
-  useEffect(() => {
-    const starEl = scope.current?.querySelector<HTMLElement>('.sidebar-star')
-    if (!starEl) return
-
-    return bindScrollProgress(
-      `${MQ_NO_REDUCED_MOTION} and ${MQ_DESKTOP}`,
-      (progress) => {
-        starEl.style.transform = `rotate(${90 * progress}deg)`
-      },
-      () => {
-        starEl.style.transform = ''
-      },
-    )
-  }, [scope])
-}
-
 export function usePointerDrift(
   headerRef: RefObject<HTMLElement | null>,
   cutoutRef: RefObject<HTMLElement | null>,
@@ -123,13 +135,26 @@ export function usePointerDrift(
     if (!headerEl || !cutoutEl || !archEl) return
 
     const mql = window.matchMedia(`${MQ_NO_REDUCED_MOTION} and ${MQ_FINE_POINTER}`)
+    let frameId: number | null = null
+    let pendingNx = 0
 
-    const setDrift = (nx: number, ny: number) => {
-      cutoutEl.style.transform = `translate3d(${nx * CUTOUT_DRIFT_PX}px, ${ny * CUTOUT_DRIFT_PX}px, 0)`
-      archEl.style.transform = `translate3d(${nx * ARCH_DRIFT_PX}px, ${ny * ARCH_DRIFT_PX}px, 0)`
+    const applyDrift = () => {
+      frameId = null
+      cutoutEl.style.transform = `translate3d(${pendingNx * CUTOUT_DRIFT_PX}px, 0, 0)`
+      archEl.style.transform = `translate3d(${pendingNx * ARCH_DRIFT_PX}px, 0, 0)`
+    }
+
+    const scheduleDrift = (nx: number) => {
+      pendingNx = nx
+      if (frameId !== null) return
+      frameId = window.requestAnimationFrame(applyDrift)
     }
 
     const reset = () => {
+      if (frameId !== null) {
+        window.cancelAnimationFrame(frameId)
+        frameId = null
+      }
       cutoutEl.style.transform = ''
       archEl.style.transform = ''
     }
@@ -137,12 +162,12 @@ export function usePointerDrift(
     const handleMove = (e: MouseEvent) => {
       if (!mql.matches) return
       const r = headerEl.getBoundingClientRect()
+      if (r.width === 0) return
       const nx = ((e.clientX - r.left) / r.width - 0.5) * 2
-      const ny = ((e.clientY - r.top) / r.height - 0.5) * 2
-      setDrift(nx, ny)
+      scheduleDrift(nx)
     }
 
-    const handleLeave = () => setDrift(0, 0)
+    const handleLeave = () => scheduleDrift(0)
 
     headerEl.addEventListener('mousemove', handleMove)
     headerEl.addEventListener('mouseleave', handleLeave)

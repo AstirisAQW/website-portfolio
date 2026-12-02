@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react'
 import type { SectionId } from '../types'
 
-const OBSERVER_ROOT_MARGIN = '-40% 0px -55% 0px'
 const PAGE_END_THRESHOLD_PX = 2
 
 function isAtPageEnd(): boolean {
@@ -11,48 +10,49 @@ function isAtPageEnd(): boolean {
   )
 }
 
-export function useActiveSection(ids: readonly SectionId[]): SectionId {
-  const [active, setActive] = useState<SectionId>(ids[0] ?? 'about')
+function resolveActiveSection(ids: readonly SectionId[]): SectionId | null {
+  if (ids.length === 0) return null
+  if (isAtPageEnd()) return ids[ids.length - 1] ?? null
+
+  const activationLine = Math.min(window.innerHeight * 0.35, 240)
+  let current: SectionId | null = null
+
+  for (const id of ids) {
+    const element = document.getElementById(id)
+    if (!element) continue
+    if (element.getBoundingClientRect().top <= activationLine) {
+      current = id
+    }
+  }
+
+  return current
+}
+
+export function useActiveSection(ids: readonly SectionId[]): SectionId | null {
+  const [active, setActive] = useState<SectionId | null>(null)
 
   useEffect(() => {
-    const lastId = ids[ids.length - 1] ?? 'resume'
-    let latestIntersecting: SectionId = ids[0] ?? 'about'
     let frameId: number | null = null
 
     const updateActive = () => {
       frameId = null
-      const next = latestIntersecting === lastId || isAtPageEnd() ? lastId : latestIntersecting
+      const next = resolveActiveSection(ids)
       setActive((prev) => (prev === next ? prev : next))
     }
 
-    const handleScroll = () => {
+    const scheduleUpdate = () => {
       if (frameId !== null) return
       frameId = window.requestAnimationFrame(updateActive)
     }
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            latestIntersecting = entry.target.id as SectionId
-          }
-        }
-        updateActive()
-      },
-      { rootMargin: OBSERVER_ROOT_MARGIN },
-    )
-
-    for (const id of ids) {
-      const element = document.getElementById(id)
-      if (element) observer.observe(element)
-    }
-
-    window.addEventListener('scroll', handleScroll, { passive: true })
+    updateActive()
+    window.addEventListener('scroll', scheduleUpdate, { passive: true })
+    window.addEventListener('resize', scheduleUpdate, { passive: true })
 
     return () => {
-      window.removeEventListener('scroll', handleScroll)
+      window.removeEventListener('scroll', scheduleUpdate)
+      window.removeEventListener('resize', scheduleUpdate)
       if (frameId !== null) window.cancelAnimationFrame(frameId)
-      observer.disconnect()
     }
   }, [ids])
 

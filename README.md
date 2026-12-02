@@ -21,11 +21,11 @@ website-portfolio/
 - `public/` — Static assets including project screenshots, portrait cutout, background texture, and resume PDF.
 - `public/logos/` — Local SVG technology and social icons served directly from the site.
 - `src/types.ts` — Pure TypeScript domain contracts (`Project`, `SiteConfig`, `Credential`, `SkillItem`, `SectionInfo`, `ImageRef`) with zero outward dependencies.
-- `src/content/` — Typed portfolio content (`site`, `projects`, `skills`, `profile`, `sections`).
+- `src/content/` — Typed portfolio content (`site`, `projects`, `skills`, `profile`, `sections`) ordered `About -> Projects -> Resume`.
 - `src/utils/` — Asset resolution (`asset`, `imageRef`) and native scroll/focus helpers (`scrollToSection`, `setScrollLocked`).
 - `src/hooks/` — Browser adapters (`useActiveSection`, `useMotionEffects`) built on `IntersectionObserver` and `requestAnimationFrame` with zero animation library dependencies.
-- `src/components/` — Page sections (`Hero`, `Sidebar`, `AboutSection`, `ProjectsSection`, `ResumeSection`, `Footer`), hero subcomponents (`hero/`), and UI primitives (`ui/`).
+- `src/components/` — Full-width editorial bands (`TopNav`, `Hero`, `ProjectsSection`, `AboutSection`, `ResumeSection`, `Footer`, `BackgroundTexture`), hero subcomponents (`hero/`), and UI primitives (`ui/`).
 
 ### Dependency Boundaries
 
-Dependencies point inward (`components` → `hooks` / `content` → `utils` → `types.ts`), enforced via `no-restricted-imports` in `eslint.config.js`.
+Dependencies point strictly inward (`components` → `hooks` / `content` → `utils` → `types.ts`), enforced via `no-restricted-imports` in `eslint.config.js`.
