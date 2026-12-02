@@ -3,25 +3,17 @@ import { imageRef } from '../utils/asset'
 
 export const PROJECTS: Project[] = [
   {
-    id: 'autogradequiz',
-    title: 'AutoGradeQuiz',
-    summary:
-      'A grading app that reads scans of multiple-choice answer sheets and scores them against an answer key.',
-    stack: ['Python', 'OpenCV'],
-    sourceUrl: 'https://github.com/AstirisAQW/AutoGradeQuiz',
-    image: imageRef(
-      'autogradequiz.png',
-      'AutoGradeQuiz desktop interface showing a scanned multiple-choice answer sheet and automated score breakdown.',
-    ),
-  },
-  {
     id: 'code-canvas',
     title: 'Code Canvas',
     summary:
-      'A browser tool that turns a local folder or public GitHub repository into a graph of files and the imports between them. You can read the code in each node and search across files and symbols.',
-    stack: ['TypeScript', 'React', 'React Flow', 'Tailwind CSS', 'Vitest'],
+      'An interactive codebase visualizer that maps project files and import dependencies onto a zoomable React Flow canvas, with a file explorer, symbol search, and auto-arrange layout.',
+    stack: ['React', 'TypeScript', 'React Flow', 'Tailwind CSS', 'Vercel'],
+    demoUrl: 'https://code-canvas-cyan.vercel.app/',
     sourceUrl: 'https://github.com/AstirisAQW/code-canvas',
-    image: imageRef('codecanvas.png', 'Screenshot of Code Canvas showing a graph of file nodes connected by import arrows'),
+    image: imageRef(
+      'codecanvas.png',
+      'Code Canvas workspace showing a file tree sidebar and interactive source code nodes connected by import edges on a React Flow canvas.',
+    ),
   },
   {
     id: 'dymon',
@@ -57,6 +49,18 @@ export const PROJECTS: Project[] = [
     image: imageRef(
       'edelweiss-e-commerce.png',
       'Edelweiss storefront catalog and product view built with React, TypeScript, and Supabase.',
+    ),
+  },
+  {
+    id: 'autogradequiz',
+    title: 'AutoGradeQuiz',
+    summary:
+      'A grading app that reads scans of multiple-choice answer sheets and scores them against an answer key.',
+    stack: ['Python', 'OpenCV'],
+    sourceUrl: 'https://github.com/AstirisAQW/AutoGradeQuiz',
+    image: imageRef(
+      'autogradequiz.png',
+      'AutoGradeQuiz desktop interface showing a scanned multiple-choice answer sheet and automated score breakdown.',
     ),
   },
 ]

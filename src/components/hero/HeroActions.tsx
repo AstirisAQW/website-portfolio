@@ -1,10 +1,10 @@
 import type { CSSProperties } from 'react'
 import { SITE } from '../../content/site'
-import { EyeIcon, GitHubIcon, MailIcon } from '../ui/Icons'
+import { EyeIcon, GitHubIcon, LinkedInIcon, MailIcon } from '../ui/Icons'
 import { LinkButton } from '../ui/LinkButton'
 
 function delayStyle(index: number): CSSProperties {
-  return { '--anim-delay': `${0.38 + index * 0.07}s` } as CSSProperties
+  return { '--anim-delay': `${0.16 + index * 0.04}s` } as CSSProperties
 }
 
 export function HeroActions() {
@@ -43,7 +43,7 @@ export function HeroActions() {
         className="hero-action"
         style={delayStyle(2)}
       >
-        <img src={SITE.links.linkedinIconUrl} alt="" className="w-[22px] h-[22px] object-contain" />
+        <LinkedInIcon className="w-[20px] h-[20px]" />
       </LinkButton>
 
       <LinkButton

@@ -25,7 +25,7 @@ export interface Project {
   title: string
   summary: string
   stack: string[]
-  sourceUrl: string
+  sourceUrl?: string
   demoUrl?: string
   image?: ImageRef
 }
@@ -50,7 +50,6 @@ export interface SiteConfig {
     linkedin: string
     email: string
     emailAddress: string
-    linkedinIconUrl: string
   }
   resume: {
     url: string
