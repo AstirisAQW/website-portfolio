@@ -14,8 +14,18 @@ export function setScrollLocked(locked: boolean): void {
 export function scrollToSection(id: string, offset: number = SCROLL_OFFSET): void {
   const selector = id.startsWith('#') ? id : `#${id}`
 
-  if (typeof window !== 'undefined' && window.location.hash !== selector) {
-    window.history.pushState(null, '', selector)
+  if (typeof window !== 'undefined') {
+    if (selector === '#top') {
+      if (window.location.hash) {
+        window.history.replaceState(
+          null,
+          '',
+          `${window.location.pathname}${window.location.search}`,
+        )
+      }
+    } else if (window.location.hash !== selector) {
+      window.history.pushState(null, '', selector)
+    }
   }
 
   if (typeof document === 'undefined' || typeof window === 'undefined') return
