@@ -20,25 +20,12 @@ export default defineConfig([
     },
   },
   {
-    files: ['src/**/*.{ts,tsx}'],
-    ignores: ['src/motion/**'],
+    files: ['src/types.ts'],
     rules: {
       'no-restricted-imports': [
         'error',
         {
-          paths: ['gsap', 'lenis', '@gsap/react'],
-          patterns: ['gsap/*'],
-        },
-      ],
-    },
-  },
-  {
-    files: ['src/types/**/*.{ts,tsx}'],
-    rules: {
-      'no-restricted-imports': [
-        'error',
-        {
-          patterns: ['../content/*', '../utils/*', '../hooks/*', '../motion/*', '../components/*'],
+          patterns: ['./content/*', './utils/*', './hooks/*', './components/*'],
         },
       ],
     },
@@ -49,19 +36,7 @@ export default defineConfig([
       'no-restricted-imports': [
         'error',
         {
-          patterns: ['../hooks/*', '../motion/*', '../components/*'],
-        },
-      ],
-    },
-  },
-  {
-    files: ['src/components/**/*.{ts,tsx}'],
-    rules: {
-      'no-restricted-imports': [
-        'error',
-        {
-          paths: ['gsap', 'lenis', '@gsap/react'],
-          patterns: ['gsap/*', '../motion/gsap', '../../motion/gsap'],
+          patterns: ['../hooks/*', '../components/*'],
         },
       ],
     },

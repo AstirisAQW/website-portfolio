@@ -1,6 +1,6 @@
 # Joseph Deysolong — Portfolio
 
-Personal portfolio website built with React 19, TypeScript, Tailwind CSS v4, GSAP, and Lenis.
+Personal portfolio website built with React 19, TypeScript, and Tailwind CSS v4.
 
 ## Architecture
 
@@ -14,22 +14,18 @@ website-portfolio/
     │   └── ui/
     ├── content/
     ├── hooks/
-    ├── motion/
-    ├── types/
-    └── utils/
+    ├── utils/
+    └── types.ts
 ```
 
-- `public/` — Static assets including project screenshots, portraits, background textures, and the resume PDF.
+- `public/` — Static assets including project screenshots, portrait cutout, background texture, and resume PDF.
 - `public/logos/` — Local SVG technology and social icons served directly from the site.
-- `src/types/` — **Domain Contracts (Entities Layer)**: Pure TypeScript interfaces (`Project`, `SiteConfig`, `Credential`, `SkillItem`, `SectionInfo`, `ImageRef`) with zero outward dependencies.
-- `src/content/` — **Application Data Layer**: Typed portfolio content (`site`, `projects`, `skills`, `profile`, `sections`).
-- `src/utils/` — **Asset Adapters**: Vite base-path and image reference resolution (`asset`, `imageRef`).
-- `src/hooks/` — **Browser Adapters**: Viewport intersection observer hook and pure page-end section resolution (`useActiveSection`).
-- `src/motion/` — **Motion Drivers (Frameworks & Drivers Layer)**: Centralized GSAP plugin registration, Lenis smooth scroll, and declarative motion hooks (`useHeroIntro`, `usePointerDrift`, `useSectionMotion`).
-- `src/components/` — **Humble Views (UI Layer)**: Top-level page sections (`Hero`, `Sidebar`, `AboutSection`, `ProjectsSection`, `ResumeSection`, `Footer`) that render view data and delegate motion to `src/motion/` hooks.
-- `src/components/hero/` — Modular hero view subcomponents (`PortraitFrame`, `HeroActions`).
-- `src/components/ui/` — Reusable presentation primitives (`Card`, `LinkButton`, `Icons`).
+- `src/types.ts` — Pure TypeScript domain contracts (`Project`, `SiteConfig`, `Credential`, `SkillItem`, `SectionInfo`, `ImageRef`) with zero outward dependencies.
+- `src/content/` — Typed portfolio content (`site`, `projects`, `skills`, `profile`, `sections`).
+- `src/utils/` — Asset resolution (`asset`, `imageRef`) and native scroll/focus helpers (`scrollToSection`, `setScrollLocked`).
+- `src/hooks/` — Browser adapters (`useActiveSection`, `useMotionEffects`) built on `IntersectionObserver` and `requestAnimationFrame` with zero animation library dependencies.
+- `src/components/` — Page sections (`Hero`, `Sidebar`, `AboutSection`, `ProjectsSection`, `ResumeSection`, `Footer`), hero subcomponents (`hero/`), and UI primitives (`ui/`).
 
-### The Dependency Rule
+### Dependency Boundaries
 
-Dependencies point strictly inward (`components` → `motion` / `hooks` / `content` → `utils` → `types`), enforced via `no-restricted-imports` in `eslint.config.js`.
+Dependencies point inward (`components` → `hooks` / `content` → `utils` → `types.ts`), enforced via `no-restricted-imports` in `eslint.config.js`.
