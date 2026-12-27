@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="robots" content="noindex" />
+    <title>Visitor map</title>
+    <style>
+      body {
+        margin: 0;
+        overflow: hidden;
+      }
+    </style>
+  </head>
+  <body>
+    <script>
+      new MutationObserver((_, observer) => {
+        if (!document.querySelector('img, svg, canvas')) return
+        observer.disconnect()
+        parent.postMessage('ready', '*')
+      }).observe(document.body, { childList: true, subtree: true })
+    </script>
+    <script
+      id="mapmyvisitors"
+      src="https://mapmyvisitors.com/map.js?cl=d6d3cb&w=264&t=n&d=1X-8mywHFPnvu6bGUSU8vWZspq20CcqKmzh7U2w5W5o&co=ffffff&cmo=475569&cmn=a8322a&ct=526071"
+    ></script>
+  </body>
+</html>

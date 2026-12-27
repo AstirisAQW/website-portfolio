@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { SITE } from '../content/site'
 import { scrollToSection } from '../utils/scroll'
 import { GitHubIcon, LinkedInIcon } from './ui/Icons'
-import { VisitorMap } from './VisitorMap'
+import { VisitorMap } from './footer/VisitorMap'
 
 export function Footer() {
   const [copied, setCopied] = useState(false)
