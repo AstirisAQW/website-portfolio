@@ -1,6 +1,9 @@
 import type { SiteConfig } from '../types'
 import { asset, imageRef } from '../utils/asset'
 
+const EMAIL_ADDRESS = 'joseph.deysolong624@gmail.com'
+const RESUME_FILE_NAME = 'Resume_Deysolong_Joseph.pdf'
+
 export const SITE: SiteConfig = {
   hero: {
     name: 'Joseph Deysolong',
@@ -9,24 +12,23 @@ export const SITE: SiteConfig = {
       'I build full-stack web apps, developer tools, and applied machine learning software with TypeScript and Python.',
   },
   aboutLead:
-    "I have a Bachelor's degree in Computer Science and a background in software development, working with Python, React, Next.js, JavaScript, and TypeScript.",
+    'I am a Computer Science graduate (cum laude) with Career Service Professional eligibility. I work in software development, web development, machine learning, and data analysis, with experience from a 240-hour developer internship, project-based work on a web-based POS platform, and academic research.',
   links: {
     github: 'https://github.com/AstirisAQW',
     linkedin: 'https://www.linkedin.com/in/joseph-deysolong/',
-    email: 'mailto:joseph.deysolong624@gmail.com',
-    emailAddress: 'joseph.deysolong624@gmail.com',
+    email: `mailto:${EMAIL_ADDRESS}`,
+    emailAddress: EMAIL_ADDRESS,
   },
   resume: {
-    url: asset('Resume_Deysolong_Joseph.pdf'),
-    fileName: 'Resume_Deysolong_Joseph.pdf',
+    url: asset(RESUME_FILE_NAME),
+    fileName: RESUME_FILE_NAME,
   },
   images: {
     portrait: imageRef(
-      'joseph-deysolong-grad-portrait-transparent.png',
+      'joseph-deysolong-grad-portrait-transparent.webp',
       'Joseph Deysolong in graduation attire',
     ),
-    star: imageRef('astiris-star.png', ''),
-    texture: asset('background-1.png'),
+    star: asset('astiris-star.png'),
+    texture: asset('background-1.webp'),
   },
-  copyrightYear: '2026',
 }

@@ -1,7 +1,8 @@
-import type { CSSProperties, MouseEventHandler, ReactNode } from 'react'
+import type { CSSProperties, ReactNode } from 'react'
+import { ExternalLink } from './ExternalLink'
 
-export type LinkButtonVariant = 'primary' | 'outline' | 'icon'
-export type LinkButtonSize = 'md' | 'sm'
+type LinkButtonVariant = 'primary' | 'outline' | 'icon'
+type LinkButtonSize = 'md' | 'sm'
 
 interface LinkButtonProps {
   variant: LinkButtonVariant
@@ -12,7 +13,6 @@ interface LinkButtonProps {
   download?: string
   ariaLabel?: string
   title?: string
-  onClick?: MouseEventHandler<HTMLAnchorElement>
   className?: string
   style?: CSSProperties
 }
@@ -39,7 +39,6 @@ export function LinkButton({
   download,
   ariaLabel,
   title,
-  onClick,
   className,
   style,
 }: LinkButtonProps) {
@@ -47,19 +46,18 @@ export function LinkButton({
     variant === 'icon' ? VARIANT_CLASSES.icon : `${VARIANT_CLASSES[variant]} ${SIZE_CLASSES[size]}`
   const classes = className ? `${baseClasses} ${className}` : baseClasses
 
+  const Link = external ? ExternalLink : 'a'
+
   return (
-    <a
+    <Link
       href={href}
-      target={external ? '_blank' : undefined}
-      rel={external ? 'noopener noreferrer' : undefined}
       download={download}
       aria-label={ariaLabel}
       title={title}
-      onClick={onClick}
       className={classes}
       style={style}
     >
       {children}
-    </a>
+    </Link>
   )
 }

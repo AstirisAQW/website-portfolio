@@ -1,6 +1,6 @@
 import { useRef } from 'react'
 import { SITE } from '../content/site'
-import { useTextureParallax } from '../hooks/useMotionEffects'
+import { useTextureParallax } from '../hooks/useTextureParallax'
 
 export function BackgroundTexture() {
   const bgTextureRef = useRef<HTMLDivElement>(null)

@@ -20,6 +20,14 @@ export interface Credential {
   honors?: string
 }
 
+export interface Experience {
+  id: string
+  role: string
+  company: string
+  period: string
+  highlights: readonly string[]
+}
+
 export interface Project {
   id: string
   title: string
@@ -30,12 +38,15 @@ export interface Project {
   image?: ImageRef
 }
 
-export type SkillGroup = 'Programming languages' | 'Frameworks, libraries, and tools'
-
-export interface SkillItem {
+interface SkillWithLogo {
   name: string
   logo: string
-  group: SkillGroup
+}
+
+export interface SkillGroup {
+  title: string
+  withLogo: readonly SkillWithLogo[]
+  withoutLogo: readonly string[]
 }
 
 export interface SiteConfig {
@@ -57,8 +68,7 @@ export interface SiteConfig {
   }
   images: {
     portrait: ImageRef
-    star: ImageRef
+    star: string
     texture: string
   }
-  copyrightYear: string
 }

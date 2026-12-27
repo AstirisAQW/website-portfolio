@@ -1,7 +1,10 @@
-import { type CSSProperties, useRef } from 'react'
-import { SITE } from '../content/site'
-import { HeroActions } from './hero/HeroActions'
-import { PortraitFrame } from './hero/PortraitFrame'
+import { useRef } from 'react'
+import { SITE } from '../../content/site'
+import { HeroActions } from './HeroActions'
+import { PortraitFrame } from './PortraitFrame'
+import { staggerDelay } from './staggerDelay'
+
+const NAME_START_SECONDS = 0.04
 
 export function Hero() {
   const headerRef = useRef<HTMLElement>(null)
@@ -30,7 +33,7 @@ export function Hero() {
                 >
                   <span
                     className="hero-word inline-block"
-                    style={{ '--anim-delay': `${0.04 + index * 0.04}s` } as CSSProperties}
+                    style={staggerDelay(NAME_START_SECONDS, index)}
                   >
                     {word}
                   </span>

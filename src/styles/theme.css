@@ -1,0 +1,26 @@
+@theme static {
+  --breakpoint-desk: 860px;
+}
+
+@theme {
+  --font-display: 'Geist', system-ui, -apple-system, sans-serif;
+  --font-body: 'Geist', system-ui, -apple-system, sans-serif;
+
+  --color-ground: #fafaf8;
+  --color-panel: #ffffff;
+  --color-card: #f5f4f0;
+  --color-sand: #f0e8d6;
+  --color-ink: #1e293b;
+  --color-body: #475569;
+  --color-soft: #526071;
+  --color-line: #e2e0d8;
+  --color-accent: #a8322a;
+  --color-accent-hover: #8a2822;
+
+  --spacing-portrait: 260px;
+  --spacing-container: 1040px;
+
+  --radius-strip: 10px;
+  --radius-thumb: 6px;
+  --radius-btn: 4px;
+}

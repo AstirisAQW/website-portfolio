@@ -1,11 +1,9 @@
-import type { CSSProperties } from 'react'
 import { SITE } from '../../content/site'
 import { EyeIcon, GitHubIcon, LinkedInIcon, MailIcon } from '../ui/Icons'
 import { LinkButton } from '../ui/LinkButton'
+import { staggerDelay } from './staggerDelay'
 
-function delayStyle(index: number): CSSProperties {
-  return { '--anim-delay': `${0.16 + index * 0.04}s` } as CSSProperties
-}
+const ACTIONS_START_SECONDS = 0.16
 
 export function HeroActions() {
   return (
@@ -16,7 +14,7 @@ export function HeroActions() {
         external
         title="Open resume PDF in new tab"
         className="hero-action"
-        style={delayStyle(0)}
+        style={staggerDelay(ACTIONS_START_SECONDS, 0)}
       >
         <EyeIcon />
         <span>View resume (PDF)</span>
@@ -29,7 +27,7 @@ export function HeroActions() {
         ariaLabel="GitHub"
         title="GitHub"
         className="hero-action"
-        style={delayStyle(1)}
+        style={staggerDelay(ACTIONS_START_SECONDS, 1)}
       >
         <GitHubIcon className="w-[21px] h-[21px]" />
       </LinkButton>
@@ -41,7 +39,7 @@ export function HeroActions() {
         ariaLabel="LinkedIn"
         title="LinkedIn"
         className="hero-action"
-        style={delayStyle(2)}
+        style={staggerDelay(ACTIONS_START_SECONDS, 2)}
       >
         <LinkedInIcon className="w-[20px] h-[20px]" />
       </LinkButton>
@@ -52,7 +50,7 @@ export function HeroActions() {
         ariaLabel={`Email ${SITE.links.emailAddress}`}
         title={`Email (${SITE.links.emailAddress})`}
         className="hero-action"
-        style={delayStyle(3)}
+        style={staggerDelay(ACTIONS_START_SECONDS, 3)}
       >
         <MailIcon />
       </LinkButton>

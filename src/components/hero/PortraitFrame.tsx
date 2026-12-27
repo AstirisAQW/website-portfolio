@@ -1,6 +1,6 @@
 import { type RefObject, useRef } from 'react'
 import { SITE } from '../../content/site'
-import { usePointerDrift } from '../../hooks/useMotionEffects'
+import { usePointerDrift } from '../../hooks/usePointerDrift'
 
 interface PortraitFrameProps {
   headerRef: RefObject<HTMLElement | null>

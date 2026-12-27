@@ -1,0 +1,54 @@
+@layer base {
+  html {
+    background-color: var(--color-ground);
+    color: var(--color-body);
+    font-family: var(--font-body);
+    font-size: 17px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    color-scheme: light;
+    caret-color: var(--color-accent);
+    scrollbar-color: var(--color-soft) var(--color-ground);
+    scrollbar-gutter: stable;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+
+  h1,
+  h2,
+  h3 {
+    color: var(--color-ink);
+    font-family: var(--font-display);
+    font-weight: 600;
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+
+  h1,
+  h2 {
+    letter-spacing: -0.025em;
+  }
+
+  p {
+    margin: 0 0 1rem;
+    max-width: 65ch;
+  }
+
+  a {
+    color: var(--color-accent);
+    text-underline-offset: 4px;
+  }
+}
+
+html:has(dialog[open]) {
+  overflow: hidden;
+}

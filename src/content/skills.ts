@@ -1,65 +1,45 @@
-import type { SkillGroup, SkillItem } from '../types'
+import type { SkillGroup } from '../types'
 import { asset } from '../utils/asset'
 
 export const SKILL_GROUPS: readonly SkillGroup[] = [
-  'Programming languages',
-  'Frameworks, libraries, and tools',
-]
-
-export const SKILLS: readonly SkillItem[] = [
   {
-    name: 'C++',
-    logo: asset('logos/cplusplus.svg'),
-    group: 'Programming languages',
+    title: 'Programming languages',
+    withLogo: [
+      { name: 'C++', logo: asset('logos/cplusplus.svg') },
+      { name: 'Python', logo: asset('logos/python.svg') },
+      { name: 'TypeScript', logo: asset('logos/typescript.svg') },
+      { name: 'JavaScript', logo: asset('logos/javascript.svg') },
+    ],
+    withoutLogo: ['Java', 'HTML', 'CSS'],
   },
   {
-    name: 'Python',
-    logo: asset('logos/python.svg'),
-    group: 'Programming languages',
-  },
-  {
-    name: 'TypeScript',
-    logo: asset('logos/typescript.svg'),
-    group: 'Programming languages',
-  },
-  {
-    name: 'JavaScript',
-    logo: asset('logos/javascript.svg'),
-    group: 'Programming languages',
-  },
-  {
-    name: 'React',
-    logo: asset('logos/react.svg'),
-    group: 'Frameworks, libraries, and tools',
-  },
-  {
-    name: 'Tailwind CSS',
-    logo: asset('logos/tailwindcss.svg'),
-    group: 'Frameworks, libraries, and tools',
-  },
-  {
-    name: 'PyTorch',
-    logo: asset('logos/pytorch.svg'),
-    group: 'Frameworks, libraries, and tools',
-  },
-  {
-    name: 'OpenCV',
-    logo: asset('logos/opencv.svg'),
-    group: 'Frameworks, libraries, and tools',
-  },
-  {
-    name: 'Supabase',
-    logo: asset('logos/supabase.svg'),
-    group: 'Frameworks, libraries, and tools',
-  },
-  {
-    name: 'Git',
-    logo: asset('logos/git.svg'),
-    group: 'Frameworks, libraries, and tools',
-  },
-  {
-    name: 'GitHub',
-    logo: asset('logos/github.svg'),
-    group: 'Frameworks, libraries, and tools',
+    title: 'Frameworks, libraries, and tools',
+    withLogo: [
+      { name: 'React', logo: asset('logos/react.svg') },
+      { name: 'Tailwind CSS', logo: asset('logos/tailwindcss.svg') },
+      { name: 'PyTorch', logo: asset('logos/pytorch.svg') },
+      { name: 'OpenCV', logo: asset('logos/opencv.svg') },
+      { name: 'Supabase', logo: asset('logos/supabase.svg') },
+      { name: 'Git', logo: asset('logos/git.svg') },
+      { name: 'GitHub', logo: asset('logos/github.svg') },
+    ],
+    withoutLogo: [
+      'Next.js',
+      'Node.js',
+      'Express',
+      'FastAPI',
+      'Flutter',
+      'scikit-learn',
+      'pandas',
+      'NumPy',
+      'NetworkX',
+      'ONNX Runtime',
+      'React Flow',
+      'PostgreSQL',
+      'SQLite',
+      'Jupyter Notebook',
+      'Kaggle',
+      'Vercel',
+    ],
   },
 ]
