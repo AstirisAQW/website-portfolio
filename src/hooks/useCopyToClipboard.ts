@@ -1,23 +1,29 @@
 import { useEffect, useRef, useState } from 'react'
 
-const COPIED_MESSAGE_MS = 2000
+const RESULT_MESSAGE_MS = 2000
+
+type CopyStatus = 'idle' | 'copied' | 'failed'
 
 export function useCopyToClipboard(text: string) {
-  const [copied, setCopied] = useState(false)
+  const [status, setStatus] = useState<CopyStatus>('idle')
   const resetTimerRef = useRef<number | undefined>(undefined)
 
   useEffect(() => () => window.clearTimeout(resetTimerRef.current), [])
 
-  const copy = async () => {
+  const showResult = (result: CopyStatus) => {
     window.clearTimeout(resetTimerRef.current)
+    setStatus(result)
+    resetTimerRef.current = window.setTimeout(() => setStatus('idle'), RESULT_MESSAGE_MS)
+  }
+
+  const copy = async () => {
     try {
       await navigator.clipboard.writeText(text)
-      setCopied(true)
-      resetTimerRef.current = window.setTimeout(() => setCopied(false), COPIED_MESSAGE_MS)
+      showResult('copied')
     } catch {
-      setCopied(false)
+      showResult('failed')
     }
   }
 
-  return { copied, copy }
+  return { status, copy }
 }

@@ -16,7 +16,7 @@ export function TechIcon({ src, name, size = 'sm' }: TechIconProps) {
 
   const dimensions = SIZE_CLASSES[size]
 
-  if (src && !failed) {
+  if (!failed) {
     return (
       <img
         src={src}

@@ -1,7 +1,7 @@
 import type { ImageRef } from '../types'
 
 export function asset(path: string): string {
-  return `${import.meta.env.BASE_URL}${path.replace(/^\//, '')}`
+  return `${import.meta.env.BASE_URL}${path}`
 }
 
 export function imageRef(fileName: string, alt: string): ImageRef {

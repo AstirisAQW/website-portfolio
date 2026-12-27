@@ -14,8 +14,7 @@ function isAtPageEnd(): boolean {
 }
 
 function resolveActiveSection(ids: readonly SectionId[]): SectionId | null {
-  if (ids.length === 0) return null
-  if (isAtPageEnd()) return ids[ids.length - 1] ?? null
+  if (isAtPageEnd()) return ids[ids.length - 1]
 
   const activationLine = Math.min(
     window.innerHeight * ACTIVATION_VIEWPORT_RATIO,

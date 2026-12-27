@@ -16,7 +16,7 @@ export function ResumeSection() {
       <div className="flex flex-wrap items-center gap-3 mb-5">
         <LinkButton variant="primary" href={SITE.resume.url} external>
           <ExternalLinkIcon />
-          <span>Open in new tab</span>
+          <span>Open resume PDF</span>
         </LinkButton>
 
         <LinkButton variant="outline" href={SITE.resume.url} download={SITE.resume.fileName}>
