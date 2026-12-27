@@ -36,7 +36,29 @@ export default defineConfig([
       'no-restricted-imports': [
         'error',
         {
-          patterns: ['../hooks/*', '../components/*'],
+          patterns: ['**/hooks/**', '**/components/**'],
+        },
+      ],
+    },
+  },
+  {
+    files: ['src/utils/**/*.{ts,tsx}'],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        {
+          patterns: ['**/content/**', '**/hooks/**', '**/components/**'],
+        },
+      ],
+    },
+  },
+  {
+    files: ['src/hooks/**/*.{ts,tsx}'],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        {
+          patterns: ['**/components/**'],
         },
       ],
     },

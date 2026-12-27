@@ -10,21 +10,28 @@ website-portfolio/
 │   └── logos/
 └── src/
     ├── components/
+    │   ├── about/
+    │   ├── footer/
     │   ├── hero/
+    │   ├── projects/
+    │   ├── resume/
     │   └── ui/
     ├── content/
     ├── hooks/
+    ├── styles/
     ├── utils/
     └── types.ts
 ```
 
 - `public/` — Static assets including project screenshots, portrait cutout, background texture, and resume PDF.
+- `public/visitor-map.html` — Third-party visitor map, loaded in a sandboxed frame so its script cannot reach the site.
 - `public/logos/` — Local SVG technology and social icons served directly from the site.
-- `src/types.ts` — Pure TypeScript domain contracts (`Project`, `SiteConfig`, `Credential`, `SkillItem`, `SectionInfo`, `ImageRef`) with zero outward dependencies.
+- `src/types.ts` — Pure TypeScript domain contracts (`Project`, `SiteConfig`, `Credential`, `SkillGroup`, `SectionInfo`, `ImageRef`) with zero outward dependencies.
 - `src/content/` — Typed portfolio content (`site`, `projects`, `skills`, `profile`, `sections`) ordered `About -> Projects -> Resume`.
-- `src/utils/` — Asset resolution (`asset`, `imageRef`) and native scroll/focus helpers (`scrollToSection`, `setScrollLocked`).
-- `src/hooks/` — Browser adapters (`useActiveSection`, `useMotionEffects`) built on `IntersectionObserver` and `requestAnimationFrame` with zero animation library dependencies.
-- `src/components/` — Full-width editorial bands (`TopNav`, `Hero`, `ProjectsSection`, `AboutSection`, `ResumeSection`, `Footer`, `BackgroundTexture`), hero subcomponents (`hero/`), and UI primitives (`ui/`).
+- `src/utils/` — Asset resolution (`asset`, `imageRef`), scrolling (`scrollToSection`), media queries (`runWhileMatches`), and scroll and resize tracking (`trackViewport`).
+- `src/hooks/` — One React hook per file, connecting components to browser features with no animation library.
+- `src/styles/` — Design tokens (`theme.css`), element defaults (`base.css`), and animations (`motion.css`).
+- `src/components/` — One folder per page section, shared pieces in `ui/`, and page-wide parts (`TopNav`, `BackgroundTexture`) at the top level.
 
 ### Dependency Boundaries
 
