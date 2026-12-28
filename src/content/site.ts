@@ -2,7 +2,7 @@ import type { SiteConfig } from '../types'
 import { asset, imageRef } from '../utils/asset'
 
 const EMAIL_ADDRESS = 'joseph.deysolong624@gmail.com'
-const RESUME_FILE_NAME = 'Resume_Deysolong_Joseph.pdf'
+const RESUME_FILE_NAME = 'Resume.pdf'
 
 export const SITE: SiteConfig = {
   hero: {
