@@ -12,7 +12,7 @@ export const SITE: SiteConfig = {
       'I build full-stack web apps, developer tools, and applied machine learning software with TypeScript and Python.',
   },
   aboutLead:
-    'I am a Computer Science graduate (cum laude) with Career Service Professional eligibility. I work in software development, web development, machine learning, and data analysis, with experience from a 240-hour developer internship, project-based work on a web-based POS platform, and academic research.',
+    "I'm a Computer Science graduate from Cagayan de Oro, and I enjoy creating software. I care about clean code, clear interfaces, and testing things properly. ",
   links: {
     github: 'https://github.com/AstirisAQW',
     linkedin: 'https://www.linkedin.com/in/joseph-deysolong/',
