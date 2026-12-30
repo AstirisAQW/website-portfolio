@@ -22,6 +22,7 @@ export const SKILL_GROUPS: readonly SkillGroup[] = [
       { name: 'Supabase', logo: asset('logos/supabase.svg') },
       { name: 'Git', logo: asset('logos/git.svg') },
       { name: 'GitHub', logo: asset('logos/github.svg') },
+      { name: 'Docker', logo: asset('logos/docker.svg') },
     ],
     withoutLogo: [
       'Next.js',

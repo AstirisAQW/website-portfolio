@@ -6,7 +6,7 @@ export const PROJECTS: Project[] = [
     id: 'autogradequiz',
     title: 'AutoGradeQuiz',
     summary:
-      'A grading app that reads photos or scans of bubble sheets in the browser, so student papers never go to a server. Models trained in PyTorch find the marks, name, and student ID. Unclear results go to a review queue, and teachers get item analysis and gradebook CSV files.',
+      'Built a browser-based app that grades bubble sheets from photos or scans using PyTorch models and ONNX Runtime Web, keeping student papers off servers, with a review queue, item analysis, and CSV export. Packaged with Docker for simple setup.',
     stack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'ONNX Runtime Web', 'PyTorch', 'OpenCV'],
     sourceUrl: 'https://github.com/AstirisAQW/autogradequiz',
     image: imageRef(
