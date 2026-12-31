@@ -43,13 +43,13 @@ export const PROJECTS: Project[] = [
     id: 'dfa-nfa-simulator',
     title: 'DFA-NFA Simulator',
     summary:
-      'A browser tool where you add states and transitions, then test strings against a DFA or NFA.',
-    stack: ['JavaScript', 'Vis.js'],
-    demoUrl: 'https://ofen-lovers.github.io/DFA-and-NFA-Simulator/',
-    sourceUrl: 'https://github.com/Ofen-Lovers/DFA-and-NFA-Simulator',
+      'A browser tool for drawing a DFA or NFA and running a string through it one symbol at a time, showing why it is accepted or rejected. It supports ε-transitions, has a live transition table and sample machines, and exports to PNG, LaTeX, and JSON.',
+    stack: ['React', 'TypeScript', 'Tailwind CSS', 'Vite', 'Vercel'],
+    demoUrl: 'https://dfa-and-nfa-simulator.vercel.app/',
+    sourceUrl: 'https://github.com/AstirisAQW/DFA-and-NFA-Simulator',
     image: imageRef(
       'dfa-nfa-simulator.webp',
-      'Interactive state transition diagram in DFA-NFA Simulator with input string evaluation controls.',
+      'DFA-NFA Simulator running an NFA with two states active at once, next to playback controls and a transition table.',
     ),
   },
   {
